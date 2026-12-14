@@ -285,7 +285,7 @@ strong {
   font-size: 16px;
 }
 .operation .op {
-  padding-block: 21px;
+  padding-block: 18px;
 }
 .wide {
   position: relative;
@@ -390,19 +390,19 @@ strong {
   font-size: 15px;
 }
 .terms {
-  margin-top: 30px;
+  margin-top: 22px;
 }
 .terms .eyebrow {
   padding-bottom: 12px;
 }
 .terms .op {
-  padding: 24px 0;
+  padding: 14px 0;
 }
 .terms .op:last-child {
   padding-bottom: 0;
 }
 .renewal {
-  margin-top: 26px;
+  margin-top: 20px;
   padding: 22px 26px;
   border-radius: 14px;
 }
