@@ -9,6 +9,8 @@ with sync_playwright() as pw:
         p=browser.new_page(viewport=dict(width=w,height=h),reduced_motion='reduce')
         url=os.getenv('LOCAL','https://arthof09-ai.github.io/nortear-site/')
         assert p.goto(url).ok
+        p.locator("#models button[data-src='ora-05-azul.webp']").wait_for(timeout=10000)
+        print(p.locator("#models button").evaluate_all("els=>els.map(e=>e.dataset.src)"),flush=True)
         p.evaluate('document.fonts.ready')
         p.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -18,6 +20,7 @@ with sync_playwright() as pw:
             p.screenshot(path=out/f'{name}-{w}.png')
         for idx,name in enumerate(['ora-05','yuan-pro','aion-y','dolphin-gs']):
             p.locator('#models button').nth(idx).click()
+            p.wait_for_function("expected => document.querySelector('#vehicle').src.endsWith(expected)",arg=name+"-azul.webp")
             p.locator('#vehicle').evaluate('e=>e.decode()')
             assert name+'-azul.webp' in p.locator('#vehicle').get_attribute('src')
             p.locator('.garage').screenshot(path=out/f'{name}-{w}.png')
