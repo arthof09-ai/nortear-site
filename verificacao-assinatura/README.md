@@ -13,3 +13,9 @@ Verifiquei a grade no Chromium com a fonte do site carregada, de 701 a 800 px, e
 
 ## 800 px
 ![Tabela de planos em 800 px](grade-800.png)
+
+## Acesso a partir da proposta
+
+O link [Personalizado](https://nortear-executivo.grupoiacompartilhado.chatgpt.site/#custom) abre o cartão com o campo de quilômetros. A verificação local no Chromium incluiu os cinco planos do PDF, o piso, a franquia acima do piso, a escolha entre os degraus vizinhos e a posição do campo. Capturas da cópia local em [celular](personalizado/plano-360.png), [tablet](personalizado/plano-768.png) e [computador](personalizado/plano-1440.png).
+
+Para validar a publicação, execute `python verificacao-assinatura/producao.py` com Playwright e Chrome instalados. O teste consulta o endereço público em três larguras, pede uma cotação entre pontos públicos de Recife e valida a mensagem de confirmação sem enviá-la. As capturas vão para `capturas/`. Apenas uma execução com resposta real do servidor comprova a cotação.

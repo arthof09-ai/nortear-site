@@ -285,3 +285,14 @@ trip.onsubmit = async (event) => {
     }
   }
 };
+
+// A proposta leva diretamente ao campo do plano personalizado.
+function showLinkedPlan() {
+  if (!["#personalizado", "#custom", "#km"].includes(location.hash)) return;
+  const panel = $("#custom");
+  panel.open = true;
+  panel.scrollIntoView({ block: "start", behavior: "instant" });
+}
+window.addEventListener("hashchange", showLinkedPlan);
+window.addEventListener("pageshow", showLinkedPlan);
+showLinkedPlan();
