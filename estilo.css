@@ -256,7 +256,7 @@ section.alt{background:var(--bg-2)}
 .pers-resultado{margin-top:18px;display:none}
 .pers-resultado.mostra{display:block}
 .pers-nota{color:var(--muted-2);font-size:.88rem;margin-top:16px}
-/* Corrida Avulsa: formulário de orçamento dentro do próprio cartão */
+/* Viagem Particular: formulário de orçamento dentro do próprio cartão */
 .avulsa-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 .av-campo{display:flex;flex-direction:column;min-width:0}
 .av-campo.av-larga{grid-column:1/-1}
