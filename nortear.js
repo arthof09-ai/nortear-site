@@ -302,11 +302,11 @@ function setupAddress(input) {
     status.textContent = "";
   }
 
-  async function lookup() {
+  async function lookup(retry = true) {
     if (document.activeElement !== input) return;
     const delay = nextLookup - performance.now();
     if (delay > 0) {
-      timer = setTimeout(lookup, Math.ceil(delay));
+      timer = setTimeout(() => lookup(retry), Math.ceil(delay));
       return;
     }
     nextLookup = performance.now() + 1100;
@@ -320,6 +320,12 @@ function setupAddress(input) {
         body: JSON.stringify({ query: input.value.trim() }),
         signal: request.signal,
       });
+      if (pending !== request) return;
+      // Apenas uma nova tentativa em caso de indisponibilidade temporária.
+      if (retry && (res.status === 503 || res.status === 429)) {
+        timer = setTimeout(() => lookup(false), 1300);
+        return;
+      }
       if (!res.ok) throw new Error();
       const data = await res.json();
       if (pending === request) render(data.suggestions);
