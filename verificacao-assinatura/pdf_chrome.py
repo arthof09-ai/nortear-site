@@ -30,5 +30,31 @@ with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright()
     dest.evaluate('document.fonts.ready')
     dest.screenshot(path=folder / 'chrome-calculadora.png')
     print('PDF no Chrome: toque no link da página 5 abriu o Personalizado em produção e retornou R$ 6.900.')
+    from urllib.parse import urlsplit, parse_qs
+    # Abrir a URL de conversa não envia mensagem.
+    pdf = ctx.new_page()
+    pdf.goto(f'http://127.0.0.1:{server.server_port}/Nortear-HForte.pdf#page=5&zoom=80')
+    pdf.wait_for_timeout(3500)
+    requests = []
+    def whatsapp(request):
+        target = urlsplit(request.url)
+        if request.is_navigation_request() and target.hostname in {'wa.me','api.whatsapp.com','www.whatsapp.com'}:
+            requests.append(target)
+    ctx.on('request', whatsapp)
+    pdf.mouse.click(680, 912)
+    for _ in range(60):
+        if requests:
+            break
+        pdf.wait_for_timeout(200)
+    assert requests and requests[0].hostname == 'wa.me'
+    assert requests[0].path == '/5581999712755'
+    assert 'H.Forte' in parse_qs(requests[0].query)['text'][0]
+    print('Botão do PDF acionou wa.me com o número e a mensagem da H.Forte.')
+    pdf.wait_for_timeout(4000)
+    print('Domínios de navegação do WhatsApp:', [url.hostname for url in requests])
+    for page in ctx.pages:
+        if urlsplit(page.url).hostname in {'wa.me','api.whatsapp.com','www.whatsapp.com'}:
+            page.screenshot(path=folder / 'whatsapp.png')
+            print('Página externa:',page.title()[:55])
     browser.close()
     server.shutdown()
