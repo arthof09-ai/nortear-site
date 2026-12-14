@@ -427,7 +427,7 @@ table {
 }
 td,
 th {
-  padding: 12px 20px;
+  padding: 14px 20px;
 }
 thead {
   color: white;
@@ -456,9 +456,26 @@ tbody tr:last-child {
 td:last-child {
   font-weight: 800;
 }
-.scale {
-  font-size: 15px;
-  line-height: 1.48;
+.custom-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  min-height: 42px;
+}
+.custom-link a {
+  padding-block: 9px;
+  color: var(--green);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+footer a {
+  padding-block: 7px;
+  margin-block: -7px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 0.7px;
 }
 .split {
   display: grid;
