@@ -1,6 +1,6 @@
 # Cotação da Viagem Particular
 
-A pasta `assinatura` é a interface. Para obter cotações, o site tem de ser servido junto com o Worker na mesma origem. Servir só os arquivos pelo GitHub Pages não executa o cálculo.
+A interface de `assinatura` é publicada na raiz de `main` pelo GitHub Pages. O Worker serve a API com CORS para a origem do Pages. A navegação comum no endereço antigo redireciona para a página oficial.
 
 Com Node 22 ou mais recente, execute `node servidor-assinatura/build.mjs`. Publique o módulo gerado em `dist/server/index.js` e configure o segredo `TARIFA_PARTICULAR_CENTAVOS` no ambiente do Worker. Não inclua o valor no código ou nos arquivos públicos.
 

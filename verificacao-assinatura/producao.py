@@ -4,13 +4,13 @@ from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
 
-SITE = "https://nortear-executivo.grupoiacompartilhado.chatgpt.site"
+SITE = "https://arthof09-ai.github.io/nortear-site"
 out = Path("capturas")
 out.mkdir(exist_ok=True)
 
 
 def testar(browser):
-    for width, height in [(360, 800), (768, 1024), (1440, 900)]:
+    for width, height in [(360, 800), (768, 1024), (801, 1024), (1440, 900)]:
         page = browser.new_page(viewport={"width": width, "height": height},
                                 locale="pt-BR", timezone_id="America/Recife",
                                 reduced_motion="reduce")
@@ -27,6 +27,18 @@ def testar(browser):
         assert "14.700" in page.inner_text("#result")
         page.screenshot(path=out / f"plano-{width}.png")
         print("Personalizado OK", width, flush=True)
+        margins = page.locator(".wrap").evaluate_all("""nodes => nodes.map(node => {
+          const r = node.getBoundingClientRect();
+          return [node.closest("section")?.id || "menu",r.left,document.documentElement.clientWidth-r.right]
+        })""")
+        import json
+        (out / f"margens-{width}.json").write_text(json.dumps(margins))
+        print(width, margins)
+        for anchor in ["inicio", "frota"]:
+            page.locator("#"+anchor).evaluate("n=>n.scrollIntoView({behavior:'instant'})")
+            page.wait_for_timeout(350)
+            page.screenshot(path=out / f"{anchor}-{width}.png")
+        assert all(abs(a-b)<1 for _,a,b in margins)
         if width != 1440:
             page.close()
     page.locator("#particular summary").click()
@@ -36,7 +48,7 @@ def testar(browser):
     for key, value in vals.items():
         form.locator(f"[name={key}]").fill(value)
     form.locator("select").select_option("2")
-    with page.expect_response(SITE + "/api/viagem") as event:
+    with page.expect_response(lambda r: r.url.endswith("/api/viagem") and r.request.method == "POST") as event:
         form.locator("button").click()
     response = event.value
     page.locator("#trip-feedback:is(.trip-quote,.trip-error)").wait_for()

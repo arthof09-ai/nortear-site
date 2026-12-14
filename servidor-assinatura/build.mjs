@@ -1,63 +1,21 @@
-// Empacota o site e o serviço em um único módulo ES para Cloudflare Workers.
+// O GitHub Pages serve os arquivos estáticos. O Worker recebe só as cotações.
 import { readFile, mkdir, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { resolve } from "node:path";
-const workerDir = fileURLToPath(new URL(".", import.meta.url));
-const base = resolve(workerDir, "..");
-const output = resolve(base, "dist/server");
-const types = {
-  jpg: "image/jpeg",
-  webp: "image/webp",
-  html: "text/html; charset=utf-8",
-  css: "text/css; charset=utf-8",
-  js: "text/javascript; charset=utf-8",
-  woff2: "font/woff2",
-  svg: "image/svg+xml",
-  txt: "text/plain; charset=utf-8",
-};
-const files = [
-  "index.html",
-  "nortear.js",
-  "nortear.css",
-  "sem-js.css",
-  "norte.svg",
-  "fonte.woff2",
-  "fonte-LICENSE.txt",
-  "embarque.webp",
-  "viagem.webp",
-  "ora-05.jpg",
-  "yuan-pro.webp",
-  "aion-y.jpg",
-  "dolphin-gs.jpg",
-];
-const assets = {};
-for (const file of files) {
-  const src = await readFile(resolve(base, "assinatura", file));
-  assets["/" + file] = [types[file.split(".").pop()], src.toString("base64")];
-}
-const service = (
-  await readFile(resolve(workerDir, "viagem.mjs"), "utf8")
-).replace("export async function quote", "async function quote");
+const output = new URL("../dist/server/", import.meta.url);
+const service = await readFile(new URL("viagem.mjs", import.meta.url), "utf8");
 const handler = `
 export default {
-  async fetch(request,env) {
-    const path = new URL(request.url).pathname;
-    if(path==='/api/viagem')return quote(request,env);
-    if(!['HEAD','GET'].includes(request.method))return new Response(null,{status:405});
-    const asset=assets[path==='/'?'/index.html':path];
-    if(!asset)return new Response(null,{status:404});
-    const [type, encoded]=asset;
-    const body=request.method==='HEAD'?null:(Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) : Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)));
-    return new Response(body,{headers:{
-      'Content-Type':type,
-      'Cache-Control':type.startsWith('image/')||type.startsWith('font/')?'private, max-age=86400':'no-cache',
-      'Referrer-Policy':'strict-origin-when-cross-origin',
-      'X-Content-Type-Options':'nosniff'
-    }});
+  async fetch(request, env) {
+    if (new URL(request.url).pathname !== "/api/viagem")
+      return Response.redirect(pages + "/nortear-site/", 302);
+    const response = request.method === "OPTIONS"
+      ? new Response(null, { status: 204 })
+      : await quote(request, env);
+    response.headers.set("Access-Control-Allow-Origin", pages);
+    response.headers.set("Access-Control-Allow-Methods", "POST");
+    response.headers.set("Access-Control-Allow-Headers", "Content-Type");
+    return response;
   }
-};`;
-await mkdir(output, { recursive: true });
-await writeFile(
-  resolve(output, "index.js"),
-  service + "\nconst assets=" + JSON.stringify(assets) + ";\n" + handler,
-);
+};
+`;
+await mkdir(output, {recursive:true});
+await writeFile(new URL("index.js", output), service.replace("export async function quote", "async function quote") + handler);

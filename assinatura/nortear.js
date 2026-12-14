@@ -245,9 +245,9 @@ trip.onsubmit = async (event) => {
   feedback.textContent = "Localizando os endereços e consultando a rota…";
   const timeout = setTimeout(() => pending.abort(), 25000);
   try {
-    const response = await fetch("./api/viagem", {
+    const response = await fetch("https://nortear-executivo.grupoiacompartilhado.chatgpt.site/api/viagem", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ pickup: data.pickup, dropoff: data.dropoff }),
       signal: pending.signal,
     });

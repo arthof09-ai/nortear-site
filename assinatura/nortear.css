@@ -787,7 +787,7 @@ footer {
 .whatsapp {
   position: fixed;
   z-index: 6;
-  right: max(8px, min(1.5vw, 24px), env(safe-area-inset-right));
+  right: max(clamp(6px, 6.5vw - 46px, 24px), env(safe-area-inset-right));
   bottom: max(14px, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
@@ -808,16 +808,16 @@ footer {
   outline: 2px solid var(--lime);
 }
 
-/* O atalho fica na margem, fora da coluna de leitura. */
-@media (max-width: 999px) {
+/* Na tela estreita, o atalho compartilha a barra fixa com o menu. */
+@media (max-width: 800px) {
   .whatsapp {
-    right: max(6px, env(safe-area-inset-right));
+    top: 12px;
+    bottom: auto;
+    right: calc(6.5% + 54px);
   }
-  main .wrap {
-    --left: min(4vw, 32px);
-    margin-left: clamp(var(--left), calc(13% - 50px - max(6px, env(safe-area-inset-right))), 6.5%);
-    width: min(87%, calc(100% - var(--left) - 50px - max(6px, env(safe-area-inset-right))));
-  }
+}
+@media (max-width: 700px) {
+  .whatsapp { right: calc(5.5% + 48px) }
 }
 
 /* A viagem avulsa tem um fluxo separado das franquias mensais. */

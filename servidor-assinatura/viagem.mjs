@@ -1,3 +1,4 @@
+const pages = "https://arthof09-ai.github.io";
 // Somente este serviço consulta mapas. Nunca devolva as respostas dos provedores.
 const headers = {
   Accept: "application/json",
@@ -105,10 +106,9 @@ async function drive(start, end, signal) {
 export async function quote(request, env) {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const origin = request.headers.get("Origin");
-  const site = request.headers.get("Sec-Fetch-Site");
-  if (site ? site !== "same-origin" : origin && origin !== new URL(request.url).origin)
+  if (origin ? origin !== pages && origin !== new URL(request.url).origin : request.headers.get("Sec-Fetch-Site") === "cross-site")
     return json({ error: "origin" }, 403);
-  if (!request.headers.get("Content-Type")?.startsWith("application/json"))
+  if (!["application/json", "text/plain"].includes(request.headers.get("Content-Type")?.split(";")[0]))
     return json({ error: "format" }, 415);
   if (Number(request.headers.get("Content-Length")) > 4096)
     return json({ error: "format" }, 413);

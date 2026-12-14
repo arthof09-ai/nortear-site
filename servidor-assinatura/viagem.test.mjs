@@ -73,3 +73,19 @@ test("Usa outro provedor quando necessário", async (t) => {
   });
   assert.deepEqual(await (await call()).json(), { total: 6 });
 });
+
+test("Aceita POST simples do Pages e rejeita outra origem", async () => {
+  for (const [origin, status] of [
+    ["https://arthof09-ai.github.io", 400],
+    ["https://exemplo.invalid", 403],
+  ]) {
+    const request = new Request("https://exemplo.test/api/viagem", {
+      method: "POST",
+      headers: { Origin: origin, "Sec-Fetch-Site": "cross-site" },
+      body: "{}",
+    });
+    const result = await quote(request, settings);
+    assert.equal(result.status, status);
+    assert.equal((await result.json()).error, status === 403 ? "origin" : "pickup");
+  }
+});
