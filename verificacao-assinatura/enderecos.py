@@ -29,7 +29,7 @@ with sync_playwright() as pw:
             print("Mapa indisponível",search.value.json().get("error"),flush=True)
         options = form.locator(f"#{field}-choices [role=option]")
         try:
-            options.first.wait_for(timeout=9000)
+            options.first.wait_for(timeout=13000)
         except Exception:
             print("Aviso",form.inner_text(),flush=True)
             page.screenshot(path=out/"diagnostico.png")
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width":390,"height":900})
         option=options.filter(has_text="Recife").filter(has_text=prefix).first
         street=option.locator("strong").inner_text()
-        option.tap()
+        option.tap(timeout=5000)
         assert street in box.input_value() and "Recife" in box.input_value()
         addresses.append(box.input_value())
     form.locator("[name=date]").fill("2031-03-18")
