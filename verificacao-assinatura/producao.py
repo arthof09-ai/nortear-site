@@ -10,7 +10,7 @@ out.mkdir(exist_ok=True)
 
 
 def testar(browser):
-    for width, height in [(360, 800), (768, 1024), (1440, 900)]:
+    for width, height in [(360, 800), (768, 1024), (801, 1024), (1440, 900)]:
         page = browser.new_page(viewport={"width": width, "height": height},
                                 locale="pt-BR", timezone_id="America/Recife",
                                 reduced_motion="reduce")
