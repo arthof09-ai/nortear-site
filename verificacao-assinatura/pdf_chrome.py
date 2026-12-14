@@ -5,7 +5,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
-SITE = 'https://nortear-executivo.grupoiacompartilhado.chatgpt.site/#custom'
+SITE = 'https://arthof09-ai.github.io/nortear-site/#custom'
 folder = Path('capturas')
 folder.mkdir(exist_ok=True)
 handler = partial(SimpleHTTPRequestHandler, directory='qa/proposta-hforte')

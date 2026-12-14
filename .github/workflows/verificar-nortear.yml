@@ -14,15 +14,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 78fea9171df0a7eaefe0709e6f3ceb92e55ce17b
+          ref: af960e7b2f52c290f70b6055421caa121f472a07
           path: qa
           persist-credentials: false
           sparse-checkout: proposta-hforte
       - run: python -m pip install playwright==1.55.0
       - run: python verificacao-assinatura/pdf_chrome.py
       - run: python verificacao-assinatura/producao.py
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pdf-chrome
-          path: capturas/*.png
+          path: capturas/
