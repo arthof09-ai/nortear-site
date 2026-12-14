@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a101d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23c9a86a' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css?v=ee6475ff7a">
+<link rel="stylesheet" href="estilo.css?v=2c5a144f93">
 </head>
 <body>
 
@@ -142,6 +142,10 @@
         <div class="eyebrow">Regras do plano</div>
         <h2>Condições claras, desde o início</h2>
       </div>
+      <div class="condicoes-toggle">
+        <button type="button" class="btn btn-gold" id="condicoes-btn" aria-expanded="false" aria-controls="condicoes-corpo"><span id="condicoes-rotulo">Ver as condições dos planos</span><span class="condicoes-seta" aria-hidden="true">+</span></button>
+      </div>
+      <div class="condicoes-corpo" id="condicoes-corpo" hidden>
       <ul class="regras">
         <li><strong>Sem taxa de adesão:</strong> a sua empresa começa a usar o serviço sem custo de implantação.</li>
         <li><strong>Relatório mensal:</strong> o uso detalhado da franquia acompanha a fatura, corrida a corrida, quilômetro a quilômetro.</li>
@@ -154,6 +158,7 @@
         <li><strong>Ampliação do plano:</strong> se a sua empresa precisar de mais quilômetros, a franquia pode ser ampliada a qualquer momento.</li>
         <li class="larga"><strong>Área de atendimento:</strong> base em Recife, com atendimento também em outros estados — toda viagem consome a quilometragem do plano.</li>
       </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -162,7 +167,7 @@
   <div class="wrap"><strong>NORTEAR</strong><span class="sep">·</span><span>Transporte Executivo</span><span class="sep">·</span><span>Recife</span><span class="sep">·</span><a href="mailto:nortearexecutivo@gmail.com">nortearexecutivo@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5581999712755" target="_blank" rel="noopener">WhatsApp (81) 99971-2755</a></div>
 </footer>
 
-<script src="site.js?v=ee6475ff7a"></script>
+<script src="site.js?v=2c5a144f93"></script>
 <script>
 (function () {
   var WA = 'https://wa.me/5581999712755?text=';
@@ -273,6 +278,20 @@
     var cima = baixo + 500;
     mostrarOpcoes(baixo >= 500 ? [baixo, cima] : [500]);
   }
+  /* --- Condições: atrás de um clique (decisão do Mestre, 14/12/2026) --- */
+  var condBtn = document.getElementById('condicoes-btn');
+  var condCorpo = document.getElementById('condicoes-corpo');
+  var condRotulo = document.getElementById('condicoes-rotulo');
+  if (condBtn && condCorpo) {
+    condBtn.addEventListener('click', function () {
+      var abrir = condCorpo.hidden;
+      condCorpo.hidden = !abrir;
+      condBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      condBtn.classList.toggle('aberto', abrir);
+      if (condRotulo) condRotulo.textContent = abrir ? 'Ocultar as condições dos planos' : 'Ver as condições dos planos';
+    });
+  }
+
   document.getElementById('km-calcular').addEventListener('click', calcular);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); calcular(); } });
   input.addEventListener('input', function () {

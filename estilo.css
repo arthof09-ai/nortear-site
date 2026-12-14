@@ -245,6 +245,13 @@ section.alt{background:var(--bg-2)}
 }
 
 /* ---------- Regras ---------- */
+/* Condições atrás de um clique (decisão do Mestre, 14/12/2026):
+   a secção e o botão ficam visíveis; os itens abrem no mesmo lugar. */
+.condicoes-toggle{text-align:center}
+.condicoes-seta{display:inline-block;font-weight:800;transition:transform .25s ease}
+#condicoes-btn.aberto .condicoes-seta{transform:rotate(45deg)}
+.condicoes-corpo{margin-top:36px}
+.condicoes-corpo[hidden]{display:none}
 .regras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
 @media (max-width:720px){.regras{grid-template-columns:1fr}}
 .regras li{
