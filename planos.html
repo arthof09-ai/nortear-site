@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos — Nortear · Transporte Executivo</title>
-<meta name="description" content="Planos mensais por franquia de quilômetros: de 2.000 a 4.000 km, com personalização de 500 em 500 km. Uma fatura só, sem cobranças avulsas por corrida.">
+<meta name="description" content="Planos mensais por franquia de quilômetros: de 500 a 2.500 km, com personalização de 500 em 500 km. Uma fatura só, sem cobranças avulsas por corrida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a101d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23c9a86a' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -31,70 +32,103 @@
   <div class="wrap page-head">
     <div class="eyebrow">Planos</div>
     <h1>Planos por franquia de quilômetros</h1>
-    <p>Um plano mensal, uma fatura só — sem cobranças avulsas por corrida. Selecione um plano da escada ou solicite uma franquia sob medida.</p>
+    <p>Um plano mensal, uma fatura só — sem cobranças avulsas por corrida. Ao selecionar um plano, o resumo e o contato são apresentados no próprio cartão; franquias sob medida podem ser montadas no cartão Personalizado.</p>
   </div>
 
-  <!-- Fluxo único de planos -->
+  <!-- Planos: uma só sequência de cartões -->
   <section>
     <div class="wrap">
-      <div class="planos-box">
-        <div class="planos-grid" id="planos-grid" role="group" aria-label="Escada de planos">
-          <button type="button" class="plano" data-km="2000">
-            <span class="km">2.000 km</span><span class="fr">Franquia mensal</span>
-            <span class="pk">R$ 4,50<small>por quilômetro</small></span>
-            <span class="pm">R$ 9.000<small>por mês</small></span>
+      <div class="planos-lista" id="planos-lista">
+        <div class="plano" data-km="500">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">500 km</span><span class="fr">Franquia mensal</span></span>
+            <span class="dir"><span class="pk">R$ 4,70<small>por quilômetro</small></span><span class="pm">R$ 2.350<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
           </button>
-          <button type="button" class="plano" data-km="2500">
-            <span class="km">2.500 km</span><span class="fr">Franquia mensal</span>
-            <span class="pk">R$ 4,40<small>por quilômetro</small></span>
-            <span class="pm">R$ 11.000<small>por mês</small></span>
-          </button>
-          <button type="button" class="plano" data-km="3000">
-            <span class="km">3.000 km</span><span class="fr">Franquia mensal</span>
-            <span class="pk">R$ 4,30<small>por quilômetro</small></span>
-            <span class="pm">R$ 12.900<small>por mês</small></span>
-          </button>
-          <button type="button" class="plano" data-km="3500">
-            <span class="km">3.500 km</span><span class="fr">Franquia mensal</span>
-            <span class="pk">R$ 4,20<small>por quilômetro</small></span>
-            <span class="pm">R$ 14.700<small>por mês</small></span>
-          </button>
-          <button type="button" class="plano" data-km="4000">
-            <span class="km">4.000 km</span><span class="fr">Franquia mensal</span>
-            <span class="pk">R$ 4,10<small>por quilômetro</small></span>
-            <span class="pm">R$ 16.400<small>por mês</small></span>
-          </button>
-        </div>
-
-        <div class="resumo" id="resumo" aria-live="polite"></div>
-
-        <p class="frase">&ldquo;Quanto maior a franquia, menor o valor do seu quilômetro.&rdquo;</p>
-
-        <div class="planos-acoes">
-          <a class="btn btn-wa" id="cta-plano" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
-        </div>
-
-        <hr class="divisor">
-
-        <button type="button" class="pers-toggle" id="pers-toggle" aria-expanded="false" aria-controls="pers-corpo">
-          <span>
-            <span class="t">Personalizar meu plano</span>
-            <span class="d">Franquias sob medida para ritmos diferentes dos da escada, sempre de 500 em 500 km.</span>
-          </span>
-          <span class="seta" aria-hidden="true">+</span>
-        </button>
-        <div class="pers-corpo" id="pers-corpo">
-          <div class="pers-in">
-            <label for="km-input">Quantos quilômetros a sua empresa roda por mês?</label>
-            <div class="pers-linha">
-              <input id="km-input" type="text" inputmode="numeric" placeholder="Ex.: 3.800" autocomplete="off">
-              <button type="button" class="btn btn-gold" id="km-calcular">Calcular</button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in">
+              <p class="plano-resumo">Plano de <strong>500 km por mês — R$ 2.350/mês</strong>, a <strong>R$ 4,70</strong> por quilômetro.</p>
+              <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%20500%20km%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
             </div>
-            <div class="pers-aviso" id="pers-aviso" aria-live="polite"></div>
-            <p class="pers-nota">Planos a partir de 500 km, sempre em franquias de 500 em 500 km.</p>
+          </div>
+        </div>
+        <div class="plano" data-km="1000">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">1.000 km</span><span class="fr">Franquia mensal</span></span>
+            <span class="dir"><span class="pk">R$ 4,70<small>por quilômetro</small></span><span class="pm">R$ 4.700<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
+          </button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in">
+              <p class="plano-resumo">Plano de <strong>1.000 km por mês — R$ 4.700/mês</strong>, a <strong>R$ 4,70</strong> por quilômetro.</p>
+              <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%201.000%20km%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
+            </div>
+          </div>
+        </div>
+        <div class="plano" data-km="1500">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">1.500 km</span><span class="fr">Franquia mensal</span></span>
+            <span class="dir"><span class="pk">R$ 4,60<small>por quilômetro</small></span><span class="pm">R$ 6.900<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
+          </button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in">
+              <p class="plano-resumo">Plano de <strong>1.500 km por mês — R$ 6.900/mês</strong>, a <strong>R$ 4,60</strong> por quilômetro.</p>
+              <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%201.500%20km%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
+            </div>
+          </div>
+        </div>
+        <div class="plano" data-km="2000">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">2.000 km</span><span class="fr">Franquia mensal</span></span>
+            <span class="dir"><span class="pk">R$ 4,50<small>por quilômetro</small></span><span class="pm">R$ 9.000<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
+          </button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in">
+              <p class="plano-resumo">Plano de <strong>2.000 km por mês — R$ 9.000/mês</strong>, a <strong>R$ 4,50</strong> por quilômetro.</p>
+              <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%202.000%20km%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
+            </div>
+          </div>
+        </div>
+        <div class="plano" data-km="2500">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">2.500 km</span><span class="fr">Franquia mensal</span></span>
+            <span class="dir"><span class="pk">R$ 4,40<small>por quilômetro</small></span><span class="pm">R$ 11.000<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
+          </button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in">
+              <p class="plano-resumo">Plano de <strong>2.500 km por mês — R$ 11.000/mês</strong>, a <strong>R$ 4,40</strong> por quilômetro.</p>
+              <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20plano%20de%202.500%20km%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
+            </div>
+          </div>
+        </div>
+        <div class="plano" id="plano-personalizado">
+          <button type="button" class="plano-topo" aria-expanded="false">
+            <span class="esq"><span class="km">Personalizado</span><span class="fr">Franquia sob medida</span></span>
+            <span class="dir"><span class="pk">Sob medida</span><span class="pm">desde R$ 2.350<small>por mês</small></span></span>
+            <span class="seta" aria-hidden="true">+</span>
+          </button>
+          <div class="plano-detalhe">
+            <div class="plano-detalhe-in pers-in">
+              <label for="km-input">Quantos quilômetros a sua empresa roda por mês?</label>
+              <div class="pers-linha">
+                <input id="km-input" type="text" inputmode="numeric" placeholder="Ex.: 3.800" autocomplete="off">
+                <button type="button" class="btn btn-gold" id="km-calcular">Calcular</button>
+              </div>
+              <div class="pers-aviso" id="pers-aviso" aria-live="polite"></div>
+              <div class="pers-resultado" id="pers-resultado">
+                <p class="plano-resumo" id="pers-resumo"></p>
+                <a class="btn btn-wa" id="pers-cta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Tenho interesse neste plano</a>
+              </div>
+              <p class="pers-nota">Planos a partir de 500 km, sempre em franquias de 500 em 500 km.</p>
+            </div>
           </div>
         </div>
       </div>
+
+      <p class="frase">&ldquo;A partir de 1.500 km, quanto maior a franquia, menor o valor do seu quilômetro.&rdquo;</p>
     </div>
   </section>
 
@@ -106,31 +140,29 @@
         <h2>Condições claras, desde o início</h2>
       </div>
       <ul class="regras">
-        <li><strong>Chegada por corrida:</strong> cada corrida consome o trajeto real, acrescido de 10 km correspondentes à chegada do veículo ao ponto de coleta.</li>
-        <li><strong>Espera:</strong> os primeiros 10 minutos são gratuitos; a partir daí, cada minuto de espera consome 500 metros da franquia.</li>
-        <li><strong>Quilômetro extra:</strong> esgotada a franquia do mês, cada quilômetro adicional custa R$ 5,50.</li>
-        <li><strong>Sem acúmulo:</strong> a quilometragem não utilizada em um mês não é transferida para o mês seguinte.</li>
+        <li><strong>Sem taxa de adesão:</strong> a sua empresa começa a usar o serviço sem custo de implantação.</li>
+        <li><strong>Relatório mensal:</strong> o uso detalhado da franquia acompanha a fatura, corrida a corrida, quilômetro a quilômetro.</li>
         <li><strong>Pedágio e estacionamento:</strong> quando houver, são cobrados pelo valor gasto, discriminados na mesma fatura.</li>
         <li><strong>Corrida excepcional:</strong> se não pudermos atender a uma corrida, providenciamos e pagamos o transporte alternativo.</li>
-        <li><strong>Área de atendimento:</strong> base em Recife, com atendimento também em outros estados — toda viagem consome a quilometragem do plano.</li>
+        <li><strong>Espera:</strong> os primeiros 10 minutos são de tolerância, sem consumo da franquia; a partir daí, cada minuto de espera consome 500 metros.</li>
+        <li><strong>Quilômetro extra:</strong> esgotada a franquia do mês, cada quilômetro adicional custa R$ 5,50.</li>
+        <li><strong>Sem acúmulo:</strong> a quilometragem não utilizada em um mês não é transferida para o mês seguinte.</li>
+        <li><strong>Chegada por corrida:</strong> cada corrida consome o trajeto real, acrescido de 10 km do deslocamento do veículo até o ponto de coleta — medida distinta da antecedência de 10 minutos com que o veículo chega ao local.</li>
+        <li><strong>Ampliação do plano:</strong> se a sua empresa precisar de mais quilômetros, a franquia pode ser ampliada a qualquer momento.</li>
+        <li class="larga"><strong>Área de atendimento:</strong> base em Recife, com atendimento também em outros estados — toda viagem consome a quilometragem do plano.</li>
       </ul>
     </div>
   </section>
 </main>
 
 <footer class="site">
-  <div class="wrap"><strong>NORTEAR</strong><span class="sep">·</span>Transporte Executivo<span class="sep">·</span>Recife<span class="sep">·</span><a href="mailto:nortearexecutivo@gmail.com">nortearexecutivo@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5581999712755" target="_blank" rel="noopener">WhatsApp (81) 99971-2755</a></div>
+  <div class="wrap"><strong>NORTEAR</strong><span class="sep">·</span><span>Transporte Executivo</span><span class="sep">·</span><span>Recife</span><span class="sep">·</span><a href="mailto:nortearexecutivo@gmail.com">nortearexecutivo@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5581999712755" target="_blank" rel="noopener">WhatsApp (81) 99971-2755</a></div>
 </footer>
 
 <script src="site.js"></script>
 <script>
 (function () {
   var WA = 'https://wa.me/5581999712755?text=';
-  var resumo = document.getElementById('resumo');
-  var cta = document.getElementById('cta-plano');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.plano'));
-  var selecionado = null;
-
   function fmt(n) { return n.toLocaleString('pt-BR'); }
   function fmtKm(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
   function precoKm(km) {
@@ -140,45 +172,57 @@
     return Math.round(pk * 100) / 100;
   }
   function mensal(km) { return Math.round(km * precoKm(km)); }
-
-  function selecionar(km) {
-    selecionado = km;
-    cards.forEach(function (c) {
-      c.classList.toggle('sel', parseInt(c.getAttribute('data-km'), 10) === km);
-    });
-    resumo.innerHTML = 'Plano selecionado: <strong>' + fmt(km) + ' km por mês — R$ ' +
-      fmt(mensal(km)) + '/mês</strong>, a <strong>' + fmtKm(precoKm(km)) +
-      '</strong> por quilômetro.';
-    cta.setAttribute('href', WA + encodeURIComponent(
-      'Olá! Tenho interesse no plano de ' + fmt(km) +
-      ' km da Nortear para a minha empresa.'));
+  function msgPlano(km) {
+    return WA + encodeURIComponent('Olá! Tenho interesse no plano de ' + fmt(km) +
+      ' km da Nortear para a minha empresa.');
   }
 
-  cards.forEach(function (c) {
-    c.addEventListener('click', function () {
-      selecionar(parseInt(c.getAttribute('data-km'), 10));
+  /* --- Cartões: a acção mostra a consequência, no próprio cartão --- */
+  var planos = Array.prototype.slice.call(document.querySelectorAll('.plano'));
+  function fechar(p) {
+    p.classList.remove('aberto', 'sel');
+    var t = p.querySelector('.plano-topo');
+    if (t) t.setAttribute('aria-expanded', 'false');
+    var d = p.querySelector('.plano-detalhe');
+    if (d) d.style.maxHeight = '0px';
+  }
+  function abrir(p) {
+    p.classList.add('aberto', 'sel');
+    var t = p.querySelector('.plano-topo');
+    if (t) t.setAttribute('aria-expanded', 'true');
+    var d = p.querySelector('.plano-detalhe');
+    if (d) d.style.maxHeight = d.scrollHeight + 'px';
+  }
+  function reajustar(p) {
+    if (!p.classList.contains('aberto')) return;
+    var d = p.querySelector('.plano-detalhe');
+    if (d) d.style.maxHeight = d.scrollHeight + 'px';
+  }
+  planos.forEach(function (p) {
+    var topo = p.querySelector('.plano-topo');
+    topo.addEventListener('click', function () {
+      var estavaAberto = p.classList.contains('aberto');
+      planos.forEach(fechar);
+      if (!estavaAberto) abrir(p);
     });
   });
-  selecionar(3000);
 
-  /* --- Personalize: acordeão --- */
-  var toggle = document.getElementById('pers-toggle');
-  var corpo = document.getElementById('pers-corpo');
+  /* --- Personalizado: cálculo dentro do próprio cartão --- */
+  var pers = document.getElementById('plano-personalizado');
   var input = document.getElementById('km-input');
   var aviso = document.getElementById('pers-aviso');
+  var resultado = document.getElementById('pers-resultado');
+  var resResumo = document.getElementById('pers-resumo');
+  var resCta = document.getElementById('pers-cta');
 
-  function ajustarAltura() {
-    if (toggle.getAttribute('aria-expanded') === 'true') {
-      corpo.style.maxHeight = corpo.scrollHeight + 'px';
-    }
+  function escolherPers(km) {
+    resResumo.innerHTML = 'Plano de <strong>' + fmt(km) + ' km por mês — R$ ' +
+      fmt(mensal(km)) + '/mês</strong>, a <strong>' + fmtKm(precoKm(km)) +
+      '</strong> por quilômetro.';
+    resCta.setAttribute('href', msgPlano(km));
+    resultado.classList.add('mostra');
+    reajustar(pers);
   }
-  toggle.addEventListener('click', function () {
-    var aberto = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', aberto ? 'false' : 'true');
-    corpo.style.maxHeight = aberto ? '0px' : corpo.scrollHeight + 'px';
-    if (!aberto) setTimeout(function () { input.focus(); }, 380);
-  });
-
   function mostrarOpcoes(ops) {
     aviso.innerHTML = '<strong>Nossos planos são montados de 500 em 500 km.</strong>' +
       ' Estas são as opções mais próximas do valor informado:';
@@ -191,44 +235,36 @@
       b.innerHTML = fmt(km) + ' km<small>R$ ' + fmt(mensal(km)) + '/mês · ' +
         fmtKm(precoKm(km)) + '/km</small>';
       b.addEventListener('click', function () {
-        selecionar(km);
-        aviso.innerHTML = 'Plano de <strong>' + fmt(km) + ' km</strong> selecionado: ' +
-          '<strong>R$ ' + fmt(mensal(km)) + '/mês</strong>, a <strong>' +
-          fmtKm(precoKm(km)) + '</strong> por quilômetro. Utilize o botão ' +
-          '&ldquo;Tenho interesse neste plano&rdquo; para falar com a Nortear.';
-        ajustarAltura();
+        div.querySelectorAll('.pers-opcao').forEach(function (x) { x.classList.remove('escolhida'); });
+        b.classList.add('escolhida');
+        escolherPers(km);
       });
       div.appendChild(b);
     });
     aviso.appendChild(div);
     aviso.classList.add('mostra');
-    ajustarAltura();
+    reajustar(pers);
   }
-
   function calcular() {
     var bruto = (input.value || '').replace(/[^\d]/g, '');
     var km = parseInt(bruto, 10);
+    resultado.classList.remove('mostra');
     if (!bruto || isNaN(km) || km <= 0) {
       aviso.innerHTML = 'Informe a quilometragem mensal desejada para ver o plano correspondente.';
       aviso.classList.add('mostra');
-      ajustarAltura();
+      reajustar(pers);
       return;
     }
     if (km % 500 === 0) {
-      selecionar(km);
-      aviso.innerHTML = 'Plano de <strong>' + fmt(km) + ' km</strong> selecionado: ' +
-        '<strong>R$ ' + fmt(mensal(km)) + '/mês</strong>, a <strong>' +
-        fmtKm(precoKm(km)) + '</strong> por quilômetro. Utilize o botão ' +
-        '&ldquo;Tenho interesse neste plano&rdquo; para falar com a Nortear.';
-      aviso.classList.add('mostra');
-      ajustarAltura();
+      aviso.classList.remove('mostra');
+      aviso.innerHTML = '';
+      escolherPers(km);
       return;
     }
     var baixo = Math.floor(km / 500) * 500;
     var cima = baixo + 500;
     mostrarOpcoes(baixo >= 500 ? [baixo, cima] : [500]);
   }
-
   document.getElementById('km-calcular').addEventListener('click', calcular);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); calcular(); } });
   input.addEventListener('input', function () {
