@@ -1,139 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quem somos — Nortear · Transporte Executivo</title>
-<meta name="description" content="Como a Nortear opera: agendamento, execução acompanhada e fecho do mês; o padrão de atendimento em detalhe e o compromisso com a empresa contratante.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a101d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23c9a86a' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css">
-</head>
-<body>
-
-<header class="site">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html"><strong>NORTEAR</strong><span>Transporte Executivo</span></a>
-    <nav class="main" id="menu-principal" aria-label="Principal">
-      <a href="index.html">Início</a>
-      <a href="quem-somos.html" class="ativo">Quem somos</a>
-      <a href="frota.html">Frota</a>
-      <a href="planos.html">Planos</a>
-      <a href="contato.html">Contato</a>
-    </nav>
-    <a class="wa-head" href="https://wa.me/5581999712755?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa." aria-label="WhatsApp da Nortear" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir ou fechar o menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-</header>
-
-<main>
-  <div class="wrap page-head">
-    <div class="eyebrow">Quem somos</div>
-    <h1>A Nortear por dentro: operação, padrão e compromisso</h1>
-    <p>A Nortear nasceu para resolver, com padrão e previsibilidade, uma tarefa que as empresas costumam improvisar: o transporte de quem elas recebem.</p>
-  </div>
-
-  <!-- Como operamos -->
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">A operação</div>
-        <h2>Como a Nortear opera, corrida a corrida</h2>
-        <p>Por trás de cada trajeto há um processo fixo: agendamento, execução e fecho de mês seguem o mesmo roteiro, corrida após corrida.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quem somos | Nortear — Transporte Executivo</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg width="44" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" />
+            <path fill="currentColor" d="M24 0 39 41 24 29 9 41Z" />
+            <path fill="#092323" d="M24 8 24 26 34 35Z" /></svg
+          ><span>NORTEAR<small>Transporte Executivo</small></span></a
+        >
+        <button
+          id="toggle"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Menu principal"
+        >
+          ☰
+        </button>
+        <nav id="menu">
+          <a href="index.html">Início</a
+          ><a href="quem-somos.html" aria-current="page">Quem somos</a
+          ><a href="frota.html">Frota</a><a href="planos.html">Planos</a
+          ><a href="contato.html">Contato</a>
+        </nav>
       </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <span class="num">1</span>
-          <h3>Agendamento pela empresa</h3>
-          <p>A sua empresa informa a agenda: quem será transportado, de onde, para onde e em que horário. A Nortear confirma cada corrida e organiza veículos e motoristas com antecedência — a sua equipe não acompanha trajeto por trajeto.</p>
+    </header>
+    <main>
+      <section class="">
+        <div class="wrap">
+          <div class="label">Quem somos</div>
+          <h1>O cuidado por trás de cada viagem</h1>
+          <div class="split">
+            <img
+              src="img/hero.jpg"
+              alt="Veículos diante de um edifício ao entardecer"
+            />
+            <div>
+              <h3>Antes da saída</h3>
+              <p>
+                Na Nortear, o planejamento parte do compromisso do passageiro.
+                Conferimos o endereço, a entrada indicada para o encontro e o
+                tempo de percurso até o destino.
+              </p>
+              <h3>Durante o trajeto</h3>
+              <p>
+                Orientamos nossos motoristas a respeitar o ritmo de quem viaja.
+                Uma ligação de trabalho pede silêncio. Uma primeira visita à
+                cidade pode pedir orientação na chegada.
+              </p>
+              <h3>Quando há imprevistos</h3>
+              <p>
+                Assumimos a responsabilidade pelo deslocamento combinado. Se não
+                pudermos realizar uma corrida, cuidamos da alternativa para o
+                passageiro.
+              </p>
+            </div>
+          </div>
+          <a class="btn" href="contato.html"
+            >Falar com a Nortear <span aria-hidden="true">↗</span></a
+          >
         </div>
-        <div class="card">
-          <span class="num">2</span>
-          <h3>Execução acompanhada</h3>
-          <p>Cada corrida é acompanhada pela operação do início ao fim: saída, chegada ao ponto de coleta, embarque e destino são confirmados um a um. Se a agenda da sua empresa mudar no meio do dia, os horários seguintes são ajustados com a Nortear.</p>
-        </div>
-        <div class="card">
-          <span class="num">3</span>
-          <h3>Fecho do mês</h3>
-          <p>Ao fim de cada mês, a sua empresa recebe o relatório do uso da franquia, com data, trajeto e quilômetros de cada corrida. A conferência do consumo é feita pela sua empresa, linha a linha, sem precisar pedir explicações.</p>
-        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><svg width="44" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" />
+            <path fill="currentColor" d="M24 0 39 41 24 29 9 41Z" />
+            <path fill="#092323" d="M24 8 24 26 34 35Z" /></svg
+          ><span>NORTEAR<small>Transporte Executivo</small></span></a
+        ><a href="mailto:nortearexecutivo@gmail.com"
+          >nortearexecutivo@gmail.com</a
+        ><a
+          href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20conversar%20sobre%20transporte%20executivo%20para%20minha%20empresa."
+          >WhatsApp · (81) 99971-2755 ↗</a
+        >
       </div>
-    </div>
-  </section>
-
-  <!-- O padrão de atendimento em detalhe -->
-  <section class="alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">O padrão</div>
-        <h2>O padrão de atendimento, em detalhe</h2>
-        <p>O mesmo ritual em todas as corridas, para que o convidado da sua empresa saiba o que esperar — e receba sempre o mesmo nível de cuidado.</p>
-      </div>
-      <div class="grid grid-4">
-        <div class="card">
-          <h3>Preparação do veículo</h3>
-          <p>Antes de cada saída, o veículo é limpo, carregado e conferido, e o cooler é abastecido. O convidado encontra sempre um carro pronto — nunca um carro apenas disponível.</p>
-        </div>
-        <div class="card">
-          <h3>Preparação do trajeto</h3>
-          <p>Horários, endereços e o trajeto de cada corrida são conferidos com antecedência, com margem para o trânsito. É essa preparação, feita antes de o veículo sair, que sustenta a pontualidade de todas as corridas.</p>
-        </div>
-        <div class="card">
-          <h3>Recepção do convidado</h3>
-          <p>O motorista aguarda junto ao veículo e recebe o convidado com discrição. A bagagem é acomodada por ele, e a partida acontece sem pressa e sem espera.</p>
-        </div>
-        <div class="card">
-          <h3>Durante o trajeto</h3>
-          <p>O trajeto corre no ritmo do convidado: silêncio para descansar, ou ambiente tranquilo para trabalhar e fazer chamadas. Ao chegar, ele desce pronto para o compromisso.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- O compromisso -->
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Compromisso</div>
-        <h2>O compromisso com a empresa contratante</h2>
-      </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <h3>Previsibilidade</h3>
-          <p>A franquia contratada define o valor de cada mês, do primeiro ao último dia. Se o ritmo de agendas da sua empresa mudar, qualquer ajuste é combinado previamente — nunca aplicado de surpresa.</p>
-        </div>
-        <div class="card">
-          <h3>Continuidade</h3>
-          <p>A agenda da sua empresa não depende de um único veículo nem de um único motorista. A operação é organizada para que cada corrida aconteça como combinada, mesmo diante de imprevistos.</p>
-        </div>
-        <div class="card">
-          <h3>Sigilo</h3>
-          <p>Quem a sua empresa recebe, a que horas e para onde vai são informações tratadas com sigilo. A Nortear transporta; a agenda continua sendo só da sua empresa.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <div class="convite">
-        <h2>Fale com a Nortear</h2>
-        <p>Apresentamos os planos, as condições e uma estimativa para o volume de corridas da sua empresa, sem compromisso.</p>
-        <div class="acoes">
-          <a class="btn btn-gold" href="planos.html">Ver planos e preços</a>
-          <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Entrar em contato pelo WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site">
-  <div class="wrap"><strong>NORTEAR</strong><span class="sep">·</span><span>Transporte Executivo</span><span class="sep">·</span><span>Recife</span><span class="sep">·</span><a href="mailto:nortearexecutivo@gmail.com">nortearexecutivo@gmail.com</a><span class="sep">·</span><a href="https://wa.me/5581999712755" target="_blank" rel="noopener">WhatsApp (81) 99971-2755</a></div>
-</footer>
-
-<script src="site.js"></script>
-</body>
+    </footer>
+  </body>
 </html>
