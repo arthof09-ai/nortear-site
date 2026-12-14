@@ -77,21 +77,21 @@ function calculate() {
   }
   const quote = price(value);
   if (!quote) {
-    result.textContent = "Nossos planos são montados de 500 em 500 km.";
+    result.textContent = "Nossos planos são montados de 500 em 500 quilômetros.";
     const options = document.createElement("div");
     const low = Math.floor(value / 500) * 500;
     for (const n of [low, low + 500].filter(Boolean)) {
       const button = document.createElement("button");
       button.className = "pill";
-      button.textContent = fmt(n) + " km";
+      button.textContent = fmt(n) + " quilômetros";
       button.onclick = () => choose(n);
       options.append(button);
     }
     result.append(options);
     return;
   }
-  const plan = fmt(value) + " km por R$ " + quote.monthly + "/mês";
-  result.textContent = plan + " · R$ " + quote.rate + "/km";
+  const plan = fmt(value) + " quilômetros por R$ " + quote.monthly + " mensais";
+  result.textContent = plan + " · R$ " + quote.rate + " por quilômetro";
   const link = document.createElement("a");
   link.className = "pill";
   link.href =
@@ -120,7 +120,7 @@ estimate.onsubmit = (e) => {
   const suggested = Math.ceil(monthlyMeters / 500_000) * 500;
   tip.textContent = "Franquia sugerida para essa rotina";
   const button = document.createElement("button");
-  button.textContent = "Ver plano de " + fmt(suggested) + " km";
+  button.textContent = "Ver plano de " + fmt(suggested) + " quilômetros";
   const arrow = document.createElement("span");
   arrow.className = "arrow";
   arrow.setAttribute("aria-hidden", "true");
