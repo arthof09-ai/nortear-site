@@ -296,7 +296,7 @@ strong {
 .driving {
   background:
     linear-gradient(90deg, #051521 1%, #051521e8 35%, transparent 74%),
-    url(recursos/viagem.jpg) center 65% / cover;
+    url(recursos/viagem.jpg) center 76% / cover;
   margin-top: 9px;
   padding: 24px 26px;
 }
@@ -347,28 +347,39 @@ strong {
 }
 .fleet img {
   width: 100%;
-  height: 146px;
+  height: 182px;
   object-fit: cover;
   display: block;
   border-radius: 10px;
 }
-.fleet figure:first-child img {
-  object-position: center bottom;
-}
-.fleet figure:nth-child(n + 3) img {
-  height: 154px;
-}
-.fleet figure:nth-child(3) img {
-  object-position: center 51%;
+.fleet figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 .fleet h3 {
-  margin: 10px 0 4px;
   font-size: 19px;
 }
-.fleet p {
-  font-size: 15.5px;
-  line-height: 1.39;
+.fleet figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
 }
+.fleet figcaption span::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1px solid #0a192734;
+  border-radius: 50%;
+  background: var(--paint);
+}
+.cinza { --paint: #81888f; }
+.branco { --paint: #fff; }
+.preto { --paint: #11161a; }
 .area {
   border-top: 1px solid var(--rule);
   margin-top: 19px;
