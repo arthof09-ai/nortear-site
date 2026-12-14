@@ -201,16 +201,7 @@
     .plan .per{text-align:left}
     .plan .month{text-align:right;min-width:0}
   }
-  .plan-summary{
-    margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius);padding:18px 24px;
-    color:var(--muted);font-size:.97rem;background:rgba(201,168,106,.05);
-  }
-  .plan-summary strong{color:var(--gold-2)}
   .plan-cta{margin-top:14px}
-  .plan-quote{
-    font-family:"Playfair Display", Georgia, serif;font-style:italic;text-align:center;
-    font-size:clamp(1.2rem,3vw,1.5rem);color:var(--gold-2);margin:28px auto 0;max-width:640px;
-  }
 
   /* Regras */
   .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -257,6 +248,8 @@
   nav.main a.active{color:var(--gold-2)}
   .more-row{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
   .more-row.center{justify-content:center}
+  .model-line{text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.05rem,2.6vw,1.35rem);letter-spacing:.05em;line-height:1.9;color:var(--text);margin:8px 0 4px}
+  .model-line span{color:var(--gold);margin:0 .5em}
   .cta-final{text-align:center}
   .cta-final .sec-head{margin-left:auto;margin-right:auto}
   .cta-final .sec-label{justify-content:center}
@@ -374,49 +367,13 @@
         <h2 class="sec-title">Modelos elétricos, um só padrão</h2>
         <p class="sec-lead">Elétrico, silencioso, confortável e espaçoso — o mesmo nível de recepção, qualquer que seja o veículo do dia.</p>
       </div>
-      <div class="cards c4">
-        <article class="car">
-          <h3>GWM Ora 05</h3>
-          <span class="type">SUV elétrico</span>
-          <p>Conforto de SUV para receber bem em qualquer trajeto.</p>
-        </article>
-        <article class="car">
-          <h3>BYD Yuan Pro</h3>
-          <span class="type">SUV elétrico</span>
-          <p>Presença discreta e elegante, à altura da recepção da sua empresa.</p>
-        </article>
-        <article class="car">
-          <h3>GAC Aion Y</h3>
-          <span class="type">SUV elétrico</span>
-          <p>Interior amplo para o passageiro descansar ou trabalhar no caminho.</p>
-        </article>
-        <article class="car">
-          <h3>BYD Dolphin GS</h3>
-          <span class="type">Hatch elétrico</span>
-          <p>Ágil na cidade, sem abrir mão do silêncio a bordo.</p>
-        </article>
-      </div>
-      <div class="more-row">
+      <p class="model-line">GWM Ora 05 <span aria-hidden="true">·</span> BYD Yuan Pro <span aria-hidden="true">·</span> GAC Aion Y <span aria-hidden="true">·</span> BYD Dolphin GS</p>
+      <div class="more-row center">
         <a class="btn btn-ghost" href="frota.html">Conhecer a frota</a>
       </div>
     </div>
   </section>
 
-  <!-- CHAMADA PLANOS -->
-  <section class="block alt" id="planos-resumo">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label">Planos</div>
-        <h2 class="sec-title">Planos por franquia de quilômetros</h2>
-        <p class="sec-lead">Um plano mensal, uma fatura só — sem cobranças avulsas por corrida.</p>
-      </div>
-      <p class="plan-summary"><strong>2.000 km</strong> — R$ 9.000/mês &nbsp;·&nbsp; <strong>2.500 km</strong> — R$ 11.000/mês &nbsp;·&nbsp; <strong>3.000 km</strong> — R$ 12.900/mês &nbsp;·&nbsp; <strong>3.500 km</strong> — R$ 14.700/mês &nbsp;·&nbsp; <strong>4.000 km</strong> — R$ 16.400/mês</p>
-      <p class="plan-quote">&ldquo;Quanto maior a franquia, menor o valor do seu quilômetro.&rdquo;</p>
-      <div class="more-row center">
-        <a class="btn btn-gold" href="planos.html">Ver planos e preços</a>
-      </div>
-    </div>
-  </section>
 
   <section class="block" id="atendimento">
     <div class="wrap">
