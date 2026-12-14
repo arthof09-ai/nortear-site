@@ -326,6 +326,10 @@ strong {
   line-height: 1.43;
   width: 350px;
 }
+.welcome strong {
+  color: white;
+  font-weight: 780;
+}
 .welcome h2 span {
   color: var(--leaf);
 }
@@ -386,27 +390,27 @@ strong {
   font-size: 15px;
 }
 .terms {
-  margin-top: 26px;
+  margin-top: 30px;
 }
 .terms .eyebrow {
   padding-bottom: 12px;
 }
 .terms .op {
-  padding: 17px 0;
+  padding: 24px 0;
 }
 .terms .op:last-child {
   padding-bottom: 0;
 }
-.contract {
+.renewal {
   margin-top: 26px;
   padding: 22px 26px;
   border-radius: 14px;
 }
-.contract h3 {
+.renewal h3 {
   color: var(--leaf);
   font-size: 23px;
 }
-.contract p {
+.renewal p {
   margin-top: 8px;
   font-size: 16px;
 }
@@ -470,6 +474,11 @@ td:last-child {
 }
 .split h3 {
   font-size: 19px;
+  color: var(--green);
+}
+.continuity {
+  font-size: 15px;
+  margin-top: 14px;
 }
 .close {
   padding: 23px 27px;
