@@ -17,10 +17,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="nortear.css?v=300b392085" />
-    <script defer src="nortear.js?v=64d9c92206"></script>
+    <link rel="stylesheet" href="nortear.css?v=629fa9e7a6" />
+    <script defer src="nortear.js?v=ef7056bd1a"></script>
     <noscript>
-      <link rel="stylesheet" href="sem-js.css?v=fe48c2b348" />
+      <link rel="stylesheet" href="sem-js.css?v=792d58a942" />
     </noscript>
   </head>
   <body>
@@ -154,7 +154,52 @@
         </div>
       </section>
       <section id="planos" class="wrap space">
-        <div class="eyebrow">Planos por assinatura</div>
+        <div class="eyebrow">Planos e viagens</div>
+        <details id="particular">
+          <summary>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="7" cy="25" r="3.5" />
+              <path d="M10.5 25H24a4.5 4.5 0 0 0 0-9H9a4.5 4.5 0 0 1 0-9h5M28 9c0 4-5.5 9-5.5 9S17 13 17 9a5.5 5.5 0 1 1 11 0Z"/>
+              <circle cx="22.5" cy="9" r="1.5"/>
+            </svg>
+            <span><b>Viagem Particular</b>Uma viagem, sem assinatura</span>
+            <span class="trip-action">Consultar valor</span>
+          </summary>
+          <div class="trip-body">
+            <form id="trip" autocomplete="off">
+              <div class="trip-addresses">
+                <label>Local de embarque
+                  <input name="pickup" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </label>
+                <label>Local de desembarque
+                  <input name="dropoff" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </label>
+              </div>
+              <div class="trip-when">
+                <label>Data<input type="date" name="date" required></label>
+                <label>Hora<input type="time" name="time" required></label>
+                <label>Pessoas
+                  <select name="people" required>
+                    <option value="1">1 pessoa</option>
+                    <option value="2">2 pessoas</option>
+                    <option value="3">3 pessoas</option>
+                    <option value="4">4 pessoas</option>
+                  </select>
+                </label>
+              </div>
+              <div class="trip-bottom">
+                <button type="submit" class="pill">Calcular valor</button>
+                <p>Os endereços serão consultados em serviços de mapas.<br>
+                  Dados de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> e colaboradores.
+                </p>
+              </div>
+            </form>
+            <div id="trip-feedback" aria-live="polite" aria-atomic="true"></div>
+            <noscript>
+              <a class="pill" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20uma%20viagem%20particular.">Solicitar orçamento pelo WhatsApp</a>
+            </noscript>
+          </div>
+        </details>
         <div class="columns">
           <h2>
             Uma franquia para<br />
@@ -349,9 +394,10 @@
                 suas viagens?
               </h2>
               <p>
-                Conte um pouco sobre a rotina da sua empresa para solicitar uma
-                proposta.
+                Solicite uma proposta pelo formulário. Conte um pouco sobre a rotina de viagens da sua empresa.
               </p>
+              <details class="channels">
+                <summary>Outros canais de contato</summary>
               <a
                 class="direct"
                 href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20transporte%20executivo%20para%20minha%20empresa."
@@ -360,6 +406,7 @@
               <a class="direct" href="mailto:nortearexecutivo@gmail.com"
                 >nortearexecutivo@gmail.com <span class="arrow"></span
               ></a>
+              </details>
             </div>
             <form
               id="contact"

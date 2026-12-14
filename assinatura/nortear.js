@@ -145,3 +145,143 @@ addEventListener("pageshow", () => {
   calculate();
   $("[role=status]").textContent = "";
 });
+
+// A cotação utiliza somente os dois endereços. Os outros dados ficam no navegador.
+const trip = $("#trip");
+const feedback = $("#trip-feedback");
+const tripButton = trip.querySelector("button");
+const tripDate = trip.elements.date;
+const tripTime = trip.elements.time;
+const localDay = () => {
+  const today = new Date();
+  return new Date(today - today.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+};
+let activeQuote;
+function clearQuote() {
+  activeQuote?.abort();
+  activeQuote = null;
+  tripButton.disabled = false;
+  tripButton.textContent = "Calcular valor";
+  feedback.replaceChildren();
+  feedback.removeAttribute("class");
+  tripDate.min = localDay();
+}
+trip.addEventListener("input", clearQuote);
+trip.addEventListener("change", clearQuote);
+window.addEventListener("pageshow", clearQuote);
+function tripError(message) {
+  feedback.textContent = message;
+  feedback.className = "trip-error";
+}
+function isFuture() {
+  return new Date(tripDate.value + "T" + tripTime.value).getTime() > Date.now();
+}
+function tripLink(data, amount) {
+  const message = [
+    amount
+      ? "Olá, Nortear! Gostaria de confirmar uma viagem particular."
+      : "Olá, Nortear! Gostaria de solicitar um orçamento para uma viagem particular.",
+    "Embarque: " + data.pickup,
+    "Desembarque: " + data.dropoff,
+    "Data: " + data.date.split("-").reverse().join("/"),
+    "Hora: " + data.time,
+    "Pessoas: " + data.people,
+    ...(amount ? ["Valor total: " + amount] : []),
+  ].join("\n");
+  const confirm = document.createElement("a");
+  confirm.href =
+    "https://wa.me/5581999712755?text=" + encodeURIComponent(message);
+  confirm.className = "pill";
+  confirm.textContent = amount
+    ? "Confirmar pelo WhatsApp"
+    : "Solicitar orçamento pelo WhatsApp";
+  confirm.target = "_blank";
+  confirm.rel = "noopener noreferrer";
+  confirm.onclick = (event) => {
+    if (!isFuture()) {
+      event.preventDefault();
+      clearQuote();
+      tripError("Informe uma data e um horário futuros.");
+    }
+  };
+  return confirm;
+}
+function displayQuote(total, data) {
+  const amount = total.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  });
+  const label = document.createElement("p");
+  label.textContent = "Valor total da viagem";
+  const price = document.createElement("strong");
+  price.textContent = amount;
+  label.append(price);
+  const confirm = tripLink(data, amount);
+  feedback.className = "trip-quote";
+  feedback.replaceChildren(label, confirm);
+  feedback.scrollIntoView({ block: "nearest" });
+}
+trip.onsubmit = async (event) => {
+  event.preventDefault();
+  clearQuote();
+  const data = Object.fromEntries(new FormData(trip));
+  data.pickup = data.pickup.trim();
+  data.dropoff = data.dropoff.trim();
+  if (!data.pickup || !data.dropoff)
+    return tripError("Preencha os dois endereços.");
+  if (data.pickup.toLowerCase() === data.dropoff.toLowerCase())
+    return tripError(
+      "Informe locais diferentes para o embarque e o desembarque.",
+    );
+  if (!isFuture()) return tripError("Informe uma data e um horário futuros.");
+  const pending = new AbortController();
+  activeQuote = pending;
+  tripButton.disabled = true;
+  tripButton.textContent = "Calculando…";
+  feedback.textContent = "Localizando os endereços e consultando a rota…";
+  const timeout = setTimeout(() => pending.abort(), 25000);
+  try {
+    const response = await fetch("./api/viagem", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pickup: data.pickup, dropoff: data.dropoff }),
+      signal: pending.signal,
+    });
+    const quote = await response.json();
+    if (activeQuote !== pending) return;
+    if (!response.ok) {
+      const messages = {
+        pickup:
+          "Não localizamos o embarque. Confira a rua, o número, o bairro e a cidade.",
+        dropoff:
+          "Não localizamos o desembarque. Confira a rua, o número, o bairro e a cidade.",
+        route:
+          "Não encontramos uma rota entre esses locais. Confira os endereços.",
+        same: "Os endereços indicam o mesmo ponto. Confira o embarque e o desembarque.",
+      };
+      if (Object.hasOwn(messages, quote.error))
+        return tripError(messages[quote.error]);
+      throw new Error();
+    }
+    if (!Number.isSafeInteger(quote.total) || quote.total <= 0)
+      throw new Error();
+    displayQuote(quote.total, data);
+  } catch {
+    if (activeQuote === pending) {
+      tripError("Não foi possível consultar a rota agora. Tente novamente em instantes ou solicite uma cotação à nossa equipe.");
+      feedback.append(tripLink(data));
+      feedback.scrollIntoView({ block: "nearest" });
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (activeQuote === pending) {
+      activeQuote = null;
+      tripButton.disabled = false;
+      tripButton.textContent = "Calcular valor";
+    }
+  }
+};

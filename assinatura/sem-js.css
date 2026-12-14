@@ -71,3 +71,4 @@ header {
     padding-top: 44px;
   }
 }
+#trip, #particular .trip-action {display:none}
