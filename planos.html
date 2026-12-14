@@ -271,6 +271,16 @@
   .cta-final{text-align:center}
   .cta-final .sec-head{margin-left:auto;margin-right:auto}
   .cta-final .sec-label{justify-content:center}
+
+  /* Personalize seu plano */
+  .calc{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px}
+  .calc-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .calc-row label{display:grid;gap:6px;font-size:.86rem;font-weight:700;flex:1 1 220px}
+  .calc-row input{font-family:inherit;font-size:1rem;color:var(--text);background:var(--bg-2);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+  .calc-row input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .calc-warn{margin:18px 0 0;border:1px dashed var(--line);border-radius:var(--radius);padding:16px 20px;color:var(--gold-2);background:rgba(201,168,106,.06);font-weight:600}
+  .calc-results{display:grid;gap:10px;margin-top:14px}
+  .calc-hint{margin:14px 0 0;color:var(--muted);font-size:.94rem}
 </style>
 </head>
 <body>
@@ -349,6 +359,29 @@
     </div>
   </section>
 
+
+  <!-- PERSONALIZE SEU PLANO -->
+  <section class="block" id="personalizar">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Personalize seu plano</div>
+        <h2 class="sec-title">Monte o plano do tamanho da sua empresa</h2>
+        <p class="sec-lead">Digite quantos quilômetros a sua empresa roda por mês e veja o plano ideal — depois é só pedir pelo WhatsApp.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-row">
+          <label>Quantos quilômetros por mês?
+            <input type="number" id="customKm" min="100" step="100" inputmode="numeric" placeholder="Ex.: 3.800" />
+          </label>
+          <button class="btn btn-gold" id="calcBtn" type="button">Calcular</button>
+        </div>
+        <p class="calc-warn" id="customWarn" hidden>Nossos planos são montados de 500 em 500 km. Veja as opções mais próximas do que você digitou:</p>
+        <div class="calc-results" id="customResults" aria-live="polite"></div>
+        <p class="calc-hint" id="customHint">Planos a partir de 500 km. Quanto maior a franquia, menor o valor do seu quilômetro.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block alt" id="regras">
     <div class="wrap">
       <div class="sec-head">
@@ -380,6 +413,27 @@
 </a>
 
 <script>
+  /* Lógica da escada de planos (degraus de 500 km) */
+  var NortearCalc = {
+    pricePerKm: function (km) {
+      var p = 4.50 - ((km - 2000) / 500) * 0.10;
+      if (p > 4.70) p = 4.70;
+      if (p < 3.50) p = 3.50;
+      return Math.round(p * 100) / 100;
+    },
+    monthly: function (km) { return Math.round(km * NortearCalc.pricePerKm(km)); },
+    optionsFor: function (v) {
+      if (v % 500 === 0) return { exact: true, options: [v] };
+      var low = Math.floor(v / 500) * 500;
+      var high = low + 500;
+      var opts = [];
+      if (low >= 500) opts.push(low);
+      opts.push(high);
+      return { exact: false, options: opts };
+    }
+  };
+</script>
+<script>
   (function () {
     /* Menu móvel */
     var menuBtn = document.getElementById('menuBtn');
@@ -403,6 +457,8 @@
     var planCta = document.getElementById('planCta');
     function select(plan) {
       plans.forEach(function (p) { p.setAttribute('aria-pressed', p === plan ? 'true' : 'false'); });
+      var cr = document.getElementById('customResults');
+      if (cr) Array.prototype.forEach.call(cr.querySelectorAll('.plan'), function (b) { b.setAttribute('aria-pressed', 'false'); });
       var km = plan.getAttribute('data-km');
       summary.innerHTML = 'Plano selecionado: <strong>' + km +
         ' km por mês — ' + plan.getAttribute('data-month') + '/mês</strong>, a <strong>' +
@@ -413,6 +469,60 @@
     plans.forEach(function (p) {
       p.addEventListener('click', function () { select(p); });
     });
+
+    /* Personalize seu plano */
+    var customKm = document.getElementById('customKm');
+    var calcBtn = document.getElementById('calcBtn');
+    var customWarn = document.getElementById('customWarn');
+    var customResults = document.getElementById('customResults');
+    var customHint = document.getElementById('customHint');
+    function fmtKm(km) { return km.toLocaleString('pt-BR'); }
+    function fmtPer(p) { return 'R$ ' + p.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtMonth(v) { return 'R$ ' + v.toLocaleString('pt-BR'); }
+    function selectCustom(btn, km) {
+      plans.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+      Array.prototype.forEach.call(customResults.querySelectorAll('.plan'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      summary.innerHTML = 'Plano selecionado: <strong>' + fmtKm(km) +
+        ' km por mês — ' + fmtMonth(NortearCalc.monthly(km)) + '/mês</strong>, a <strong>' +
+        fmtPer(NortearCalc.pricePerKm(km)) + '</strong> por quilômetro.';
+      planCta.setAttribute('href', WA + encodeURIComponent(
+        'Olá! Tenho interesse no plano de ' + fmtKm(km) + ' km da Nortear para a minha empresa.'));
+    }
+    function renderOption(km) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plan';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="km">' + fmtKm(km) + ' km<small>Franquia mensal</small></span>' +
+        '<span class="per"><b>' + fmtPer(NortearCalc.pricePerKm(km)) + '</b><span>por quilômetro</span></span>' +
+        '<span class="month"><b>' + fmtMonth(NortearCalc.monthly(km)) + '</b><span>por mês</span></span>';
+      b.addEventListener('click', function () { selectCustom(b, km); });
+      customResults.appendChild(b);
+      return b;
+    }
+    function calculate() {
+      var v = parseInt(customKm.value, 10);
+      customResults.innerHTML = '';
+      customWarn.hidden = true;
+      if (!v || v <= 0) {
+        customHint.textContent = 'Digite uma quilometragem válida para ver o seu plano.';
+        return;
+      }
+      customHint.textContent = 'Toque em uma opção para selecioná-la — e peça direto pelo botão "Quero esse plano", acima.';
+      var r = NortearCalc.optionsFor(v);
+      if (!r.exact) customWarn.hidden = false;
+      var first = null;
+      r.options.forEach(function (km) { var b = renderOption(km); if (!first) first = b; });
+      if (r.exact && first) selectCustom(first, r.options[0]);
+    }
+    if (calcBtn && customKm) {
+      calcBtn.addEventListener('click', calculate);
+      customKm.addEventListener('input', calculate);
+      customKm.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); calculate(); } });
+    }
+
   })();
 </script>
 </body>
