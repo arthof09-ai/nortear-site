@@ -149,6 +149,8 @@
   /* Cartões genéricos */
   .cards{display:grid;gap:14px}
   .cards.c4{grid-template-columns:repeat(4,1fr)}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){ .cards.c3{grid-template-columns:1fr} }
   @media (max-width:1020px){ .cards.c4{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:540px){ .cards.c4{grid-template-columns:1fr} }
   .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px 22px}
@@ -291,11 +293,32 @@
       <h1 class="hero-title">Quem a sua empresa recebe, <em>a gente leva.</em></h1>
       <p class="hero-sub">Sediada em <strong>Recife</strong>, com atendimento também em <strong>outros estados</strong>: frota elétrica premium, plano mensal de quilômetros e <strong>uma fatura só</strong>.</p>
       <div class="hero-actions">
-        <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.18.35-.58.35-1.07.25-1.18-.1-.1-.23-.16-.48-.28Z"/></svg>
-          Chamar no WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="planos.html">Ver planos</a>
+        <a class="btn btn-gold" href="quem-somos.html">Conheça a Nortear</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE A NORTEAR FAZ -->
+  <section class="block alt" id="proposta">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">O que a Nortear faz</div>
+        <h2 class="sec-title">A sua empresa recebe. A Nortear cuida do caminho.</h2>
+        <p class="sec-lead">Buscamos e levamos os <strong>convidados, executivos, palestrantes e clientes</strong> da sua empresa, com motorista profissional e frota elétrica premium, em um plano mensal de quilômetros. A sua empresa só faz o convite — o caminho é com a gente.</p>
+      </div>
+      <div class="cards c3">
+        <div class="card">
+          <h3>Sua empresa recebe bem</h3>
+          <p>Quem chega descansado, no horário e bem impressionado, lembra da sua empresa.</p>
+        </div>
+        <div class="card">
+          <h3>Zero estrutura para manter</h3>
+          <p>Sem carro próprio, sem motorista contratado, sem manutenção, abastecimento ou dor de cabeça: tudo por conta da Nortear.</p>
+        </div>
+        <div class="card">
+          <h3>Custo sob controle</h3>
+          <p>Plano mensal de quilômetros e uma fatura só, sem cobranças avulsas por corrida.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -402,17 +425,17 @@
     </div>
   </section>
 
-  <!-- FALE COM A NORTEAR -->
+  <!-- PRONTO PARA RECEBER BEM -->
   <section class="block alt cta-final">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-label">Contato</div>
-        <h2 class="sec-title">Fale com a Nortear</h2>
-        <p class="sec-lead">Peça a proposta para a sua empresa — resposta rápida no WhatsApp.</p>
+        <div class="sec-label">Próximo passo</div>
+        <h2 class="sec-title">Pronto para receber bem os seus convidados?</h2>
+        <p class="sec-lead">Veja os planos e preços ou fale agora com a Nortear — a proposta para a sua empresa sai sem compromisso.</p>
       </div>
       <div class="more-row center">
-        <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.47h.01c5.46 0 9.9-4.45 9.9-9.91A9.87 9.87 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.22-.08-.37-.12-.53.13-.16.24-.62.8-.76.97-.14.16-.28.18-.53.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.53-1.28-.78-1.84Z"/></svg> Chamar no WhatsApp</a>
-        <a class="btn btn-ghost" href="contato.html">Pedir proposta</a>
+        <a class="btn btn-gold" href="planos.html">Ver planos e preços</a>
+        <a class="btn btn-wa" href="https://wa.me/5581999712755?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </div>
     </div>
   </section>
