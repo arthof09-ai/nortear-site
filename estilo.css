@@ -144,8 +144,7 @@ section.alt{background:var(--bg-2)}
 .card h3{font-size:1.22rem;margin-bottom:10px}
 .card p{color:var(--muted);font-size:.97rem}
 .card .num{
-  font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;color:var(--gold);
-  display:block;margin-bottom:12px;
+  font-family:"Playfair Display",Georgia,serif;color:var(--gold);
 }
 
 /* ---------- Faixa da frota (Início) ---------- */
