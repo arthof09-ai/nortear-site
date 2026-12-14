@@ -22,11 +22,18 @@ def testar(browser):
         assert field.bounding_box()["y"] < height
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         field.fill("3250")
-        assert page.locator("#result button").all_inner_texts() == ["3.000 km", "3.500 km"]
+        assert page.locator("#result button").all_inner_texts() == ["3.000 quilômetros", "3.500 quilômetros"]
         page.locator("#result button").last.click()
         assert "14.700" in page.inner_text("#result")
         page.screenshot(path=out / f"plano-{width}.png")
         print("Personalizado OK", width, flush=True)
+        terms = page.locator(".terms")
+        terms.locator("summary").click()
+        copy = " ".join(terms.inner_text().split())
+        assert "400 metros por minuto de espera" in copy and "10 minutos" in copy
+        assert "10 quilômetros" in copy and "500 m" not in copy and " km" not in copy
+        terms.screenshot(path=out / f"espera-{width}.png")
+        terms.locator("summary").click()
         margins = page.locator(".wrap").evaluate_all("""nodes => nodes.map(node => {
           const r = node.getBoundingClientRect();
           return [node.closest("section")?.id || "menu",r.left,document.documentElement.clientWidth-r.right]

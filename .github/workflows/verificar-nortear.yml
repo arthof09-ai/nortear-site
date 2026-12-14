@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: af960e7b2f52c290f70b6055421caa121f472a07
+          ref: 5734a385cc17f1bc2822a332d79abe777576c01a
           path: qa
           persist-credentials: false
           sparse-checkout: proposta-hforte
