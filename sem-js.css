@@ -1,0 +1,74 @@
+/* Sem JavaScript, os modelos e a navegação ficam disponíveis por inteiro. */
+.photo,
+#menu,
+.pricing aside,
+#custom label,
+#models button::after {
+  display: none;
+}
+.garage,
+.pricing {
+  display: block;
+}
+#models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px;
+}
+#models button {
+  padding: 0;
+  border: 0;
+  cursor: default;
+  color: inherit;
+}
+#models small {
+  display: block;
+}
+#models button::before {
+  display: block;
+  content: "";
+  aspect-ratio: 1.55;
+  border-radius: 16px;
+  background: center / cover;
+  margin-bottom: 16px;
+}
+#models button:nth-child(1)::before {
+  background-image: url(ora-05.jpg);
+}
+#models button:nth-child(2)::before {
+  background-image: url(yuan-pro.webp);
+}
+#models button:nth-child(3)::before {
+  background-image: url(aion-y.jpg);
+}
+#models button:nth-child(4)::before {
+  background-image: url(dolphin-gs.jpg);
+}
+header {
+  background: var(--night);
+}
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 0;
+  }
+  header,
+  nav {
+    position: static;
+  }
+  header .bar,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 0;
+    gap: 6px 16px;
+    box-shadow: none;
+  }
+  nav a:first-child {
+    display: none;
+  }
+  #inicio {
+    padding-top: 44px;
+  }
+}
+#trip, #particular .trip-action {display:none}
