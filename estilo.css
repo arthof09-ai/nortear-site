@@ -106,6 +106,29 @@ section.alt{background:var(--bg-2)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--gold)}
 
+/* ---------- WhatsApp flutuante (decisão do Mestre, 14/12/2026) ----------
+   Círculo pequeno e discreto, fixo no canto inferior direito das 5 páginas.
+   Regra dele: NUNCA amontoado — quando outro botão/link de WhatsApp do
+   conteúdo está visível na mesma vista, o site.js recolhe o flutuante
+   (classe .oculto); o ícone do cabeçalho não conta (canto oposto, no topo).
+   z-index 55: abaixo do cabeçalho (60) e do menu do celular. */
+.wa-float{
+  position:fixed;right:16px;bottom:16px;z-index:55;
+  width:52px;height:52px;border-radius:50%;background:var(--wa);
+  display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.42);text-decoration:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.wa-float svg{width:27px;height:27px;fill:#08240f}
+.wa-float:active{transform:scale(.94)}
+.wa-float.oculto{opacity:0;pointer-events:none;transform:scale(.8)}
+@supports (bottom:env(safe-area-inset-bottom)){
+  .wa-float{
+    bottom:calc(16px + env(safe-area-inset-bottom));
+    right:calc(16px + env(safe-area-inset-right,0px));
+  }
+}
+
 /* ---------- Hero (Início) ---------- */
 .hero{padding:0;position:relative}
 .hero-art{position:relative;max-height:520px;overflow:hidden}
