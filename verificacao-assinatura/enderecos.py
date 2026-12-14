@@ -12,6 +12,8 @@ with sync_playwright() as pw:
     def report(response):
         if response.url.endswith('/api/enderecos'):
             print("Busca HTTP",response.status,flush=True)
+            if not response.ok:
+                print("Mapa indisponível",response.json().get("error"),flush=True)
     page.on("response",report)
     page.on("pageerror",lambda e:print("Erro",e,flush=True))
     page.goto("https://arthof09-ai.github.io/nortear-site/#planos")
