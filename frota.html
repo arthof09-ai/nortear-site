@@ -173,6 +173,8 @@
 
   /* Frota */
   .car{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 24px}
+  .car{overflow:hidden}
+  .car-photo{display:block;width:calc(100% + 48px);max-width:none;aspect-ratio:16/10;object-fit:cover;margin:-26px -24px 18px;border-bottom:1px solid var(--line-soft)}
   .car h3{margin:0 0 3px;font-size:1.22rem;font-family:"Playfair Display", Georgia, serif;font-weight:600}
   .car .type{color:var(--gold-2);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
   .car p{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
@@ -298,21 +300,25 @@
       </div>
       <div class="cards c4">
         <article class="car">
+          <img class="car-photo" src="img/ora-05.jpg" alt="GWM Ora 05 — SUV elétrico" loading="lazy">
           <h3>GWM Ora 05</h3>
-          <span class="type">SUV elétrico</span>
-          <p>Presença discreta e elegante, à altura da recepção da sua empresa.</p>
-        </article>
-        <article class="car">
-          <h3>BYD Yuan Pro</h3>
           <span class="type">SUV elétrico</span>
           <p>Conforto de SUV para receber bem em qualquer trajeto.</p>
         </article>
         <article class="car">
+          <img class="car-photo" src="img/yuan-pro.webp" alt="BYD Yuan Pro — SUV elétrico" loading="lazy">
+          <h3>BYD Yuan Pro</h3>
+          <span class="type">SUV elétrico</span>
+          <p>Presença discreta e elegante, à altura da recepção da sua empresa.</p>
+        </article>
+        <article class="car">
+          <img class="car-photo" src="img/aion-y.jpg" alt="GAC Aion Y — SUV elétrico" loading="lazy">
           <h3>GAC Aion Y</h3>
           <span class="type">SUV elétrico</span>
           <p>Interior amplo para o passageiro descansar ou trabalhar no caminho.</p>
         </article>
         <article class="car">
+          <img class="car-photo" src="img/dolphin-gs.jpg" alt="BYD Dolphin GS — hatch elétrico" loading="lazy">
           <h3>BYD Dolphin GS</h3>
           <span class="type">Hatch elétrico</span>
           <p>Ágil na cidade, sem abrir mão do silêncio a bordo.</p>
