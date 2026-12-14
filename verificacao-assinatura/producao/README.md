@@ -10,6 +10,6 @@ O formulário consultou dois locais públicos de Recife. O servidor da mesma ori
 
 ## Plano personalizado
 
-O [link da proposta](https://nortear-executivo.grupoiacompartilhado.chatgpt.site/#custom) abriu o campo de quilômetros. Para 3.250 km, o visitante recebeu as opções de 3.000 e 3.500 km. A segunda retornou R$ 14.700 por mês.
+O [link da proposta](https://arthof09-ai.github.io/nortear-site/#custom) abriu o campo de quilômetros. Para 3.250 km, o visitante recebeu as opções de 3.000 e 3.500 km. A segunda retornou R$ 14.700 por mês.
 
 [Celular · 360 px](plano-360.png) · [Tablet · 768 px](plano-768.png) · [Computador · 1.440 px](plano-1440.png)
