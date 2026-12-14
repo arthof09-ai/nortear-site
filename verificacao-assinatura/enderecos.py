@@ -13,20 +13,19 @@ with sync_playwright() as pw:
         if response.url.endswith('/api/enderecos'):
             print("Busca HTTP",response.status,flush=True)
 
+    page.set_default_timeout(12000)
     page.on("response",report)
+    page.on("requestfinished", lambda req: print("Mapa",req.response().json().get("error"),flush=True) if req.url.endswith("/api/enderecos") and not req.response().ok else None)
     page.on("pageerror",lambda e:print("Erro",e,flush=True))
     page.goto("https://arthof09-ai.github.io/nortear-site/#planos")
     page.locator("#particular summary").click()
     form = page.locator("#trip")
     addresses = []
-    for field, prefix in [("pickup","Rua da Auro"), ("dropoff","Avenida Boa Via")]:
+    for field, prefix in [("pickup","Rua da Aurora"), ("dropoff","Avenida Boa Viag")]:
         box = form.locator(f"[name={field}]")
         print("Campo",box.get_attribute("role"),flush=True)
         box.tap()
-        with page.expect_response(lambda r:r.url.endswith("/api/enderecos")) as search:
-            box.press_sequentially(prefix,delay=75)
-        if not search.value.ok:
-            print("Mapa indisponível",search.value.json().get("error"),flush=True)
+        box.press_sequentially(prefix,delay=75)
         options = form.locator(f"#{field}-choices [role=option]")
         try:
             options.first.wait_for(timeout=13000)
@@ -43,7 +42,7 @@ with sync_playwright() as pw:
             page.screenshot(path=out/f"{field}-{width}.png")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.set_viewport_size({"width":390,"height":900})
-        option=options.filter(has_text="Recife").filter(has_text=prefix).first
+        option=options.filter(has_text=prefix).first
         street=option.locator("strong").inner_text()
         option.tap(timeout=5000)
         assert street in box.input_value() and "Recife" in box.input_value()
@@ -66,6 +65,6 @@ with sync_playwright() as pw:
         assert all(body[k] not in message for k in ("pickupPin","dropoffPin")) and "km" not in message
         page.wait_for_timeout(1300)
     page.locator("#particular").screenshot(path=out/"pontos.png")
-    print("Totais em reais",totals)
+    print("Totais em reais",totals,flush=True)
     assert totals[0]==totals[1]
     browser.close()
