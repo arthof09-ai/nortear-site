@@ -41,7 +41,7 @@ with sync_playwright() as pw:
             page.screenshot(path=out/f"{field}-{width}.png")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.set_viewport_size({"width":390,"height":900})
-        option=options.filter(has_text="Recife").first
+        option=options.filter(has_text="Recife").filter(has_text=prefix).first
         street=option.locator("strong").inner_text()
         option.tap()
         assert street in box.input_value() and "Recife" in box.input_value()
@@ -61,7 +61,7 @@ with sync_playwright() as pw:
         page.locator(".trip-quote").wait_for()
         message=parse_qs(urlsplit(page.locator(".trip-quote a").get_attribute("href")).query)["text"][0]
         assert all(address in message for address in addresses)
-        assert "Pin" not in message and "km" not in message
+        assert all(body[k] not in message for k in ("pickupPin","dropoffPin")) and "km" not in message
         page.wait_for_timeout(1300)
     page.locator("#particular").screenshot(path=out/"pontos.png")
     print("Totais em reais",totals)
