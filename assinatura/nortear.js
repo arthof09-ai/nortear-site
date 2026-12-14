@@ -37,7 +37,10 @@ function select(index) {
   $("#vehicle").src = selected.dataset.src;
   $("#vehicle").alt = selected.firstChild.textContent.trim();
 }
-models.forEach((m, i) => (m.onclick = () => select(i)));
+models.forEach((m, i) => {
+  m.disabled = false;
+  m.onclick = () => select(i);
+});
 document
   .querySelectorAll(".controls button")
   .forEach((b, i) => (b.onclick = () => select(current + (i ? 1 : -1))));
@@ -66,6 +69,7 @@ function calculate() {
   const value = Number(raw.replaceAll(".", "").replace(",", "."));
   if (
     !/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(raw) ||
+    value <= 0 ||
     value > Number.MAX_SAFE_INTEGER / 500
   ) {
     result.textContent = "Informe uma distância válida em quilômetros.";
@@ -107,17 +111,20 @@ estimate.oninput = () => tip.replaceChildren();
 estimate.onsubmit = (e) => {
   e.preventDefault();
   const rides = estimate.elements.rides.valueAsNumber;
-  const meters =
-    rides *
-    (Math.round(estimate.elements.distance.valueAsNumber * 1000) + 10000);
-  const suggested = Math.ceil(meters / 500000) * 500;
-  tip.textContent =
-    fmt(meters / 1000) +
-    " km estimados, incluindo " +
-    fmt(rides * 10) +
-    " km de chegada. A espera adicional pode aumentar o consumo.";
+  // O campo recebe somente o trajeto do passageiro. A chegada entra uma vez por corrida.
+  const arrivalMeters = 10_000;
+  const tripMeters = Math.round(
+    estimate.elements.distance.valueAsNumber * 1000,
+  );
+  const monthlyMeters = rides * (tripMeters + arrivalMeters);
+  const suggested = Math.ceil(monthlyMeters / 500_000) * 500;
+  tip.textContent = "Franquia sugerida para essa rotina";
   const button = document.createElement("button");
-  button.textContent = "Ver plano de " + fmt(suggested) + " km →";
+  button.textContent = "Ver plano de " + fmt(suggested) + " km";
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  button.append(arrow);
   button.onclick = () => {
     const panel =
       [...document.querySelectorAll("#list details")][suggested / 500 - 1] ||
@@ -131,7 +138,7 @@ estimate.onsubmit = (e) => {
 };
 $("#contact").onsubmit = () => {
   $("[role=status]").textContent =
-    "Enviando… Aguarde a confirmação do FormSubmit.";
+    "Enviando sua solicitação… Aguarde a confirmação.";
 };
 addEventListener("pageshow", () => {
   navigation(false);

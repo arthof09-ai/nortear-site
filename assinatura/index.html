@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Nortear — Transporte Executivo por Assinatura</title>
+    <title>Nortear — Transporte Executivo</title>
     <meta
       name="description"
-      content="Transporte executivo para os convidados da sua empresa. Conheça a frota elétrica da Nortear, compare franquias mensais e solicite uma proposta."
+      content="Transporte executivo por assinatura para os convidados da sua empresa. Conheça a frota elétrica da Nortear, compare franquias mensais e solicite uma proposta."
     />
+    <link rel="preload" as="image" href="viagem.webp" fetchpriority="high" />
     <link rel="icon" href="norte.svg" />
     <link
       rel="preload"
@@ -16,8 +17,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="nortear.css?v=2be36ec72f" />
-    <script defer src="nortear.js?v=bf937e8271"></script>
+    <link rel="stylesheet" href="nortear.css?v=300b392085" />
+    <script defer src="nortear.js?v=64d9c92206"></script>
+    <noscript>
+      <link rel="stylesheet" href="sem-js.css?v=fe48c2b348" />
+    </noscript>
   </head>
   <body>
     <header>
@@ -64,15 +68,16 @@
             último compromisso.
           </h2>
           <p>
-            O voo de um cliente, a reunião de um executivo, a palestra de um
-            convidado. Sua equipe informa os horários e endereços. A Nortear
-            cuida de cada deslocamento entre aeroporto, hotel, escritório e
-            evento.
+            A Nortear leva e busca seus convidados em aeroportos, hotéis,
+            reuniões e eventos. Para agendar uma corrida, informe o nome do
+            passageiro, a data, o horário, o local de embarque e o destino.
+            Consulte a Nortear pelo <a class="inline-link" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20saber%20como%20agendar%20uma%20corrida%20para%20um%20convidado%20da%20minha%20empresa.">WhatsApp</a>
+            para saber como enviar o pedido e com que antecedência.
           </p>
         </div>
         <div class="experience">
           <img
-            src="embarque.png"
+            src="embarque.webp"
             alt="Motorista abre a porta para receber um passageiro"
             loading="lazy"
           />
@@ -122,24 +127,24 @@
               </div>
             </div>
             <div id="models">
-              <button aria-pressed="true" data-src="ora-05.jpg">
+              <button disabled aria-pressed="true" data-src="ora-05.jpg">
                 GWM Ora 05<small
                   >Conforto de SUV para receber bem em qualquer trajeto.</small
                 >
               </button>
-              <button aria-pressed="false" data-src="yuan-pro.webp">
+              <button disabled aria-pressed="false" data-src="yuan-pro.webp">
                 BYD Yuan Pro<small
                   >Presença discreta e elegante, à altura da recepção da sua
                   empresa.</small
                 >
               </button>
-              <button aria-pressed="false" data-src="aion-y.jpg">
+              <button disabled aria-pressed="false" data-src="aion-y.jpg">
                 GAC Aion Y<small
                   >Interior amplo para o passageiro descansar ou trabalhar no
                   caminho.</small
                 >
               </button>
-              <button aria-pressed="false" data-src="dolphin-gs.jpg">
+              <button disabled aria-pressed="false" data-src="dolphin-gs.jpg">
                 BYD Dolphin GS<small
                   >Ágil na cidade, sem abrir mão do silêncio a bordo.</small
                 >
@@ -222,21 +227,29 @@
               <summary>
                 <b>Personalizado</b><span>Simular franquia</span>
               </summary>
+              <p id="steps">
+                Acima de 2.500 km, cada acréscimo de 500 km reduz a tarifa em
+                R$&nbsp;0,10 por quilômetro. De 7.000 km em diante, a tarifa
+                permanece em R$&nbsp;3,50/km.
+              </p>
               <label
                 >Quilômetros por mês<input
+                  aria-describedby="steps"
                   id="km"
                   inputmode="numeric"
                   placeholder="Ex. 3.000"
               /></label>
               <div id="result" aria-live="polite"></div>
+              <noscript>
+                <a class="pill" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20em%20um%20plano%20personalizado%20para%20minha%20empresa.">Solicitar plano personalizado <span class="arrow"></span></a>
+              </noscript>
             </details>
           </div>
           <aside>
             <div class="tag">Estimativa mensal</div>
             <h3>Qual plano escolher?</h3>
             <p>
-              Estime a distância das viagens e inclua os 10 km de chegada por
-              corrida.
+              Para calcular a distância média, considere apenas o trajeto do passageiro, do embarque ao destino.
             </p>
             <form id="estimate">
               <label
@@ -249,7 +262,7 @@
                   placeholder="Ex. 30"
               /></label>
               <label
-                >Distância média por corrida (km)<input
+                >Distância média do trajeto (km)<input
                   name="distance"
                   type="number"
                   min="0.01"
@@ -268,26 +281,44 @@
         <details class="terms">
           <summary>Condições da assinatura</summary>
           <ol>
-            <li>Sem taxa de adesão.</li>
-            <li>Relatório mensal do uso da franquia junto da fatura.</li>
             <li>
-              Pedágio e estacionamento pelo valor gasto, discriminados na mesma
-              fatura.
+              <strong>Sem taxa de adesão</strong>
+              A contratação começa com o valor do plano escolhido, sem taxa inicial.
             </li>
             <li>
-              Se não pudermos atender uma corrida, providenciamos e pagamos o
-              transporte alternativo.
+              <strong>Relatório mensal</strong>
+              Junto com a fatura, sua equipe recebe um relatório para conferir o uso da franquia.
             </li>
             <li>
-              Os primeiros 10 minutos de espera são grátis. Depois, cada minuto
-              consome 500 m da franquia.
+              <strong>Pedágio e estacionamento</strong>
+              Sua empresa paga apenas o valor gasto. Cada despesa aparece separadamente na mesma fatura.
             </li>
-            <li>Quilômetro extra a R$ 5,00.</li>
             <li>
-              Quilômetros não utilizados não acumulam para o mês seguinte.
+              <strong>Corrida excepcional</strong>
+              A Nortear providencia e paga o transporte alternativo para que o convidado possa seguir viagem.
             </li>
-            <li>A chegada até o local de coleta consome 10 km por corrida.</li>
-            <li>A franquia pode ser ampliada a qualquer momento.</li>
+            <li>
+              <strong>Tempo de espera</strong>
+              Os primeiros 10 minutos são gratuitos. A partir daí, cada minuto de espera consome 500 m da franquia.
+            </li>
+            <li>
+              <strong>Quilômetro extra</strong>
+              Se a sua empresa usar toda a franquia do mês, cada quilômetro
+              adicional custa R$&nbsp;5,00.
+            </li>
+            <li>
+              <strong>Franquia de cada mês</strong>
+              Sua empresa começa cada mês com a franquia completa. Os quilômetros não utilizados não passam para o mês seguinte.
+            </li>
+            <li>
+              <strong>Chegada ao local de embarque</strong>
+              Além do trajeto com o passageiro, cada corrida consome 10 km da
+              franquia para o deslocamento do motorista até o ponto de encontro.
+            </li>
+            <li>
+              <strong>Ampliação da franquia</strong>
+              Se precisar de mais viagens, sua empresa pode ampliar a franquia a qualquer momento.
+            </li>
           </ol>
         </details>
       </section>
@@ -323,6 +354,8 @@
                 name="_subject"
                 value="Solicitação de proposta — Nortear"
               />
+              <input type="hidden" name="_captcha" value="true" />
+              <input type="hidden" name="_template" value="table" />
               <label
                 >Empresa<input
                   name="Empresa"
@@ -354,10 +387,9 @@
             </form>
           </div>
           <footer class="bar">
-            <a class="brand" href="#inicio"
-              ><img src="norte.svg" alt="" />Nortear</a
-            ><span>Transporte Executivo</span
-            ><a href="#inicio">Voltar ao início ↑</a>
+            <span class="brand"><img src="norte.svg" alt="" />Nortear</span>
+            <span>Transporte Executivo</span>
+            <a href="#inicio">Voltar ao início <span class="arrow up" aria-hidden="true"></span></a>
           </footer>
         </div>
       </section>
