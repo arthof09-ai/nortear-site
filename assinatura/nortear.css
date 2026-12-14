@@ -734,3 +734,39 @@ footer {
     }
   }
 }
+
+.whatsapp {
+  position: fixed;
+  z-index: 6;
+  right: max(8px, min(1.5vw, 24px), env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--lime);
+  color: var(--night);
+  border-radius: 50%;
+  box-shadow: 0 3px 14px #08131d30;
+}
+.whatsapp svg {
+  width: 24px;
+  fill: currentColor;
+}
+.whatsapp:is(:hover, :focus-visible) {
+  background: var(--night);
+  color: var(--lime);
+  outline: 2px solid var(--lime);
+}
+
+/* O atalho fica na margem, fora da coluna de leitura. */
+@media (max-width: 999px) {
+  .whatsapp {
+    right: max(6px, env(safe-area-inset-right));
+  }
+  main .wrap {
+    --left: min(4vw, 32px);
+    margin-left: clamp(var(--left), calc(13% - 50px - max(6px, env(safe-area-inset-right))), 6.5%);
+    width: min(87%, calc(100% - var(--left) - 50px - max(6px, env(safe-area-inset-right))));
+  }
+}
