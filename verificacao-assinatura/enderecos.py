@@ -15,12 +15,13 @@ with sync_playwright() as pw:
 
     page.set_default_timeout(12000)
     page.on("response",report)
+    page.on("requestfinished", lambda req: print("Mapa",req.response().json().get("error"),flush=True) if req.url.endswith("/api/enderecos") and not req.response().ok else None)
     page.on("pageerror",lambda e:print("Erro",e,flush=True))
     page.goto("https://arthof09-ai.github.io/nortear-site/#planos")
     page.locator("#particular summary").click()
     form = page.locator("#trip")
     addresses = []
-    for field, prefix in [("pickup","Rua da Auro"), ("dropoff","Avenida Boa Via")]:
+    for field, prefix in [("pickup","Rua da Aurora"), ("dropoff","Avenida Boa Viag")]:
         box = form.locator(f"[name={field}]")
         print("Campo",box.get_attribute("role"),flush=True)
         box.tap()
