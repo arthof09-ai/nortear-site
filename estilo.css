@@ -256,7 +256,27 @@ section.alt{background:var(--bg-2)}
 .pers-resultado{margin-top:18px;display:none}
 .pers-resultado.mostra{display:block}
 .pers-nota{color:var(--muted-2);font-size:.88rem;margin-top:16px}
+/* Corrida Avulsa: formulário de orçamento dentro do próprio cartão */
+.avulsa-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.av-campo{display:flex;flex-direction:column;min-width:0}
+.av-campo.av-larga{grid-column:1/-1}
+.av-campo label{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.av-campo input,.av-campo select{
+  width:100%;background:var(--bg);border:1px solid var(--line-soft);
+  border-radius:12px;padding:14px 16px;color:var(--text);font:inherit;font-size:1rem;
+  color-scheme:dark;
+}
+.av-campo input:focus,.av-campo select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.av-acoes{grid-column:1/-1}
+.av-rotulo{
+  font-size:.72rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.av-valor{font-family:"Playfair Display",Georgia,serif;font-size:2rem;line-height:1.1;color:var(--gold-2);margin-bottom:16px}
 @media (max-width:560px){
+  .avulsa-form{grid-template-columns:1fr 1fr}
+  .av-campo.av-pessoas{grid-column:1/-1}
+}
   .plano-topo{gap:8px 12px;padding:16px 18px;flex-wrap:wrap}
   .plano-topo .esq{order:1}
   .plano .seta{order:2;margin-left:auto}
