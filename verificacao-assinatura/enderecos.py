@@ -9,20 +9,34 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width":390,"height":900}, has_touch=True,
                             reduced_motion="reduce", locale="pt-BR")
+    def report(response):
+        if response.url.endswith('/api/enderecos'):
+            print("Busca HTTP",response.status,flush=True)
+    page.on("response",report)
+    page.on("pageerror",lambda e:print("Erro",e,flush=True))
     page.goto("https://arthof09-ai.github.io/nortear-site/#planos")
     page.locator("#particular summary").click()
     form = page.locator("#trip")
     addresses = []
     for field, prefix in [("pickup","Rua da Auro"), ("dropoff","Avenida Boa Via")]:
         box = form.locator(f"[name={field}]")
+        print("Campo",box.get_attribute("role"),flush=True)
+        box.tap()
         box.press_sequentially(prefix,delay=75)
         options = form.locator(f"#{field}-choices [role=option]")
-        options.first.wait_for(timeout=11000)
+        try:
+            options.first.wait_for(timeout=9000)
+        except Exception:
+            print("Aviso",form.inner_text(),flush=True)
+            page.screenshot(path=out/"diagnostico.png")
+            raise
         assert 1 <= options.count() <= 3
         print(field,options.all_inner_texts(),flush=True)
         for width, height in [(390,900),(768,1024),(1440,900)]:
             page.set_viewport_size({"width":width,"height":height})
-            page.locator("#particular").screenshot(path=out/f"{field}-{width}.png")
+            form.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            page.wait_for_timeout(250)
+            page.screenshot(path=out/f"{field}-{width}.png")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.set_viewport_size({"width":390,"height":900})
         option=options.filter(has_text="Recife").first
