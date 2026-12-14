@@ -12,8 +12,7 @@ with sync_playwright() as pw:
     def report(response):
         if response.url.endswith('/api/enderecos'):
             print("Busca HTTP",response.status,flush=True)
-            if not response.ok:
-                print("Mapa indisponível",response.json().get("error"),flush=True)
+
     page.on("response",report)
     page.on("pageerror",lambda e:print("Erro",e,flush=True))
     page.goto("https://arthof09-ai.github.io/nortear-site/#planos")
@@ -24,7 +23,10 @@ with sync_playwright() as pw:
         box = form.locator(f"[name={field}]")
         print("Campo",box.get_attribute("role"),flush=True)
         box.tap()
-        box.press_sequentially(prefix,delay=75)
+        with page.expect_response(lambda r:r.url.endswith("/api/enderecos")) as search:
+            box.press_sequentially(prefix,delay=75)
+        if not search.value.ok:
+            print("Mapa indisponível",search.value.json().get("error"),flush=True)
         options = form.locator(f"#{field}-choices [role=option]")
         try:
             options.first.wait_for(timeout=9000)
