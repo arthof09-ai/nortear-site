@@ -103,16 +103,168 @@ async function drive(start, end, signal) {
   throw new Error("unavailable");
 }
 
+// O Photon permite pesquisa incremental. O Nominatim público só recebe
+// pesquisas manuais durante uma cotação, nunca os prefixos digitados.
+const states =
+  "Acre:AC|Alagoas:AL|Amapá:AP|Amazonas:AM|Bahia:BA|Ceará:CE|Distrito Federal:DF|Espírito Santo:ES|Goiás:GO|Maranhão:MA|Mato Grosso:MT|Mato Grosso do Sul:MS|Minas Gerais:MG|Pará:PA|Paraíba:PB|Paraná:PR|Pernambuco:PE|Piauí:PI|Rio de Janeiro:RJ|Rio Grande do Norte:RN|Rio Grande do Sul:RS|Rondônia:RO|Roraima:RR|Santa Catarina:SC|São Paulo:SP|Sergipe:SE|Tocantins:TO";
+const uf = new Map(states.split("|").map((row) => row.split(":")));
+const distinct = (parts) => [...new Set(parts.filter(Boolean))].join(", ");
+function candidate({ properties: p, geometry }) {
+  if (p?.countrycode?.toUpperCase() !== "BR" || geometry?.type !== "Point")
+    return;
+  const [lon, lat] = geometry.coordinates;
+  const coords = point(lon, lat);
+  if (!coords) return;
+  const street = distinct([p.name, p.street, p.housenumber]);
+  const city = p.city || p.town || p.county;
+  const district = p.district || p.suburb || p.locality || p.neighbourhood;
+  const state = uf.get(p.state) || p.state || (city === "Recife" ? "PE" : "");
+  const region = [distinct([district, city]), state]
+    .filter(Boolean)
+    .join(" - ");
+  const area = distinct([region, p.postcode]);
+  const label = distinct([street, area]);
+  if (!street || !city || label.length > 200) return;
+  // Haversine a partir da referência da busca em Recife. Basta ordenar o termo a.
+  const rad = Math.PI / 180;
+  const rank =
+    Math.sin(((lat + 8.06) * rad) / 2) ** 2 +
+    Math.cos(-8.06 * rad) *
+      Math.cos(lat * rad) *
+      Math.sin(((lon + 34.88) * rad) / 2) ** 2;
+  return { street, area, label, coords, rank };
+}
+
+// O ponto fica vinculado ao texto e não pode ser alterado pelo navegador.
+const bytes = new TextEncoder();
+async function pinKey(env) {
+  if (!env.CHAVE_ENDERECOS) throw new Error("unavailable");
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    bytes.encode(env.CHAVE_ENDERECOS),
+  );
+  return crypto.subtle.importKey("raw", digest, "AES-GCM", false, [
+    "encrypt",
+    "decrypt",
+  ]);
+}
+async function seal(key, { street, area, label, coords }) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: bytes.encode(label) },
+    key,
+    bytes.encode(coords),
+  );
+  return {
+    street,
+    area,
+    label,
+    pin: btoa(String.fromCharCode(...iv, ...new Uint8Array(body))),
+  };
+}
+async function resolveAddress(label, pin, signal, env) {
+  if (!pin) return locate(label, signal);
+  try {
+    const data = Uint8Array.from(atob(pin), (ch) => ch.charCodeAt(0));
+    const body = await crypto.subtle.decrypt(
+      {
+        name: "AES-GCM",
+        iv: data.slice(0, 12),
+        additionalData: bytes.encode(label),
+      },
+      await pinKey(env),
+      data.slice(12),
+    );
+    return new TextDecoder().decode(body);
+  } catch {
+    return null;
+  }
+}
+
+let nextSuggestion = 0;
+function normalizeStreet(text) {
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .trim()
+    .replace(/^av\.?\s+/, "avenida ")
+    .replace(/^r\.\s+/, "rua ");
+}
+
+async function suggest(query, signal, env) {
+  if (
+    typeof query !== "string" ||
+    query.trim().length < 3 ||
+    query.length > 200
+  )
+    return json({ error: "query" }, 400);
+  const now = Date.now();
+  if (now < nextSuggestion) return json({ error: "busy" }, 429);
+  nextSuggestion = now + 1000;
+  let stage = "provider";
+  try {
+    const params = new URLSearchParams({
+      q: query.trim(),
+      lat: "-8.06",
+      lon: "-34.88",
+      limit: "20",
+    });
+    const data = await fetchMap(
+      "https://photon.komoot.io/api/?" + params,
+      signal,
+    );
+    stage = "results";
+    const ordered = data.features
+      .map(candidate)
+      .filter(Boolean)
+      .sort((a, b) => a.rank - b.rank);
+    const seen = new Set();
+    // Uma via digitada deve ter prioridade sobre estabelecimentos de nome parecido.
+    const prefix = normalizeStreet(query);
+    const matching = ordered.filter(({ street }) =>
+      normalizeStreet(street)
+        .split(", ")
+        .some((part) => part.startsWith(prefix)),
+    );
+    const picks = (matching.length ? matching : ordered)
+      .filter(({ label }) => {
+        if (seen.has(label)) return false;
+        seen.add(label);
+        return true;
+      })
+      .slice(0, 3);
+    stage = "point";
+    const key = await pinKey(env);
+    return json({
+      suggestions: await Promise.all(picks.map((item) => seal(key, item))),
+    });
+  } catch {
+    return json({ error: stage }, 503);
+  }
+}
+
 export async function quote(request, env) {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const origin = request.headers.get("Origin");
-  if (origin ? origin !== pages && origin !== new URL(request.url).origin : request.headers.get("Sec-Fetch-Site") === "cross-site")
+  if (
+    origin
+      ? origin !== pages && origin !== new URL(request.url).origin
+      : request.headers.get("Sec-Fetch-Site") === "cross-site"
+  )
     return json({ error: "origin" }, 403);
-  if (!["application/json", "text/plain"].includes(request.headers.get("Content-Type")?.split(";")[0]))
+  if (
+    !["application/json", "text/plain"].includes(
+      request.headers.get("Content-Type")?.split(";")[0],
+    )
+  )
     return json({ error: "format" }, 415);
   if (Number(request.headers.get("Content-Length")) > 4096)
     return json({ error: "format" }, 413);
   const data = await request.json().catch(() => null);
+  const signal = request.signal ?? new AbortController().signal;
+  if (new URL(request.url).pathname === "/api/enderecos")
+    return suggest(data?.query, signal, env);
   for (const key of ["pickup", "dropoff"]) {
     const value = data?.[key];
     if (typeof value !== "string" || !value.trim() || value.length > 200)
@@ -126,10 +278,9 @@ export async function quote(request, env) {
   if (!Number.isSafeInteger(rate) || rate <= 0)
     return json({ error: "unavailable" }, 503);
   try {
-    const signal = request.signal ?? new AbortController().signal;
-    const start = await locate(from, signal);
+    const start = await resolveAddress(from, data.pickupPin, signal, env);
     if (!start) return json({ error: "pickup" }, 422);
-    const end = await locate(to, signal);
+    const end = await resolveAddress(to, data.dropoffPin, signal, env);
     if (!end) return json({ error: "dropoff" }, 422);
     if (start === end) return json({ error: "same" }, 422);
     const meters = await drive(start, end, signal);

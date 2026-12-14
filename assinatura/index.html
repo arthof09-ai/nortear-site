@@ -17,8 +17,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="nortear.css?v=b85b1872d7" />
-    <script defer src="nortear.js?v=0173099233"></script>
+    <link rel="stylesheet" href="nortear.css?v=94287700ba" />
+    <script defer src="nortear.js?v=2b08f168dd"></script>
     <noscript>
       <link rel="stylesheet" href="sem-js.css?v=0c69b9e489" />
     </noscript>
@@ -168,12 +168,14 @@
           <div class="trip-body">
             <form id="trip" autocomplete="off">
               <div class="trip-addresses">
-                <label>Local de embarque
-                  <input name="pickup" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
-                </label>
-                <label>Local de desembarque
-                  <input name="dropoff" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
-                </label>
+                <div class="address-field">
+                  <label for="trip-pickup">Local de embarque</label>
+                  <input id="trip-pickup" name="pickup" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </div>
+                <div class="address-field">
+                  <label for="trip-dropoff">Local de desembarque</label>
+                  <input id="trip-dropoff" name="dropoff" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </div>
               </div>
               <div class="trip-when">
                 <label>Data<input type="date" name="date" required></label>
@@ -189,7 +191,7 @@
               </div>
               <div class="trip-bottom">
                 <button type="submit" class="pill">Calcular valor</button>
-                <p>Os endereços serão consultados em serviços de mapas.<br>
+                <p>Ao digitar, você recebe sugestões dos serviços de mapas.<br>
                   Dados de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> e colaboradores.
                 </p>
               </div>

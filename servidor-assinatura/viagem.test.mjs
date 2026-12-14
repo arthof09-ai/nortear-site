@@ -86,6 +86,61 @@ test("Aceita POST simples do Pages e rejeita outra origem", async () => {
     });
     const result = await quote(request, settings);
     assert.equal(result.status, status);
-    assert.equal((await result.json()).error, status === 403 ? "origin" : "pickup");
+    assert.equal(
+      (await result.json()).error,
+      status === 403 ? "origin" : "pickup",
+    );
   }
+});
+
+test("Ordena três endereços distintos, respeita o intervalo e usa os pontos escolhidos", async (t) => {
+  const env = { ...settings, CHAVE_ENDERECOS: "chave-local-de-teste" };
+  const send = (path, body) =>
+    quote(
+      new Request("https://example.test/api/" + path, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+      env,
+    );
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    calls.push(url);
+    if (url.includes("photon"))
+      return Response.json({
+        features: [-46, -35, -34.87, -34.88, -34.88, -34.86].map((lon) => ({
+          properties: {
+            name: "Rua " + lon,
+            city: "Recife",
+            state: "Pernambuco",
+            district: "Centro",
+            countrycode: "BR",
+          },
+          geometry: { type: "Point", coordinates: [lon, -8.06] },
+        })),
+      });
+    assert.match(url, /driving\/-34\.88,-8\.06;-34\.87,-8\.06/);
+    return Response.json({ code: "Ok", routes: [{ distance: 10000 }] });
+  });
+  const query = { query: "Rua" };
+  const { suggestions } = await (await send("enderecos", query)).json();
+  assert.deepEqual(
+    suggestions.map((p) => p.street),
+    ["Rua -34.88", "Rua -34.87", "Rua -34.86"],
+  );
+  assert.equal(suggestions[0].area, "Centro, Recife - PE");
+  assert.equal((await send("enderecos", query)).status, 429);
+  const [a, b] = suggestions;
+  const data = {
+    pickup: a.label,
+    dropoff: b.label,
+    pickupPin: a.pin,
+    dropoffPin: b.pin,
+  };
+  assert.deepEqual(await (await send("viagem", data)).json(), { total: 12 });
+  assert.equal(
+    (await send("viagem", { ...data, pickup: "Outro local" })).status,
+    422,
+  );
+  assert.equal(calls.length, 2);
 });

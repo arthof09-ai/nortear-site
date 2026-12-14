@@ -77,7 +77,8 @@ function calculate() {
   }
   const quote = price(value);
   if (!quote) {
-    result.textContent = "Nossos planos são montados de 500 em 500 quilômetros.";
+    result.textContent =
+      "Nossos planos são montados de 500 em 500 quilômetros.";
     const options = document.createElement("div");
     const low = Math.floor(value / 500) * 500;
     for (const n of [low, low + 500].filter(Boolean)) {
@@ -225,6 +226,162 @@ function displayQuote(total, data) {
   feedback.replaceChildren(label, confirm);
   feedback.scrollIntoView({ block: "nearest" });
 }
+// Os dois campos compartilham a fila. Nenhum endereço fica em armazenamento persistente.
+const tripAPI =
+  "https://nortear-executivo.grupoiacompartilhado.chatgpt.site/api/";
+const selections = new Map();
+let nextLookup = 0;
+function chosenPin(field, value) {
+  const selected = selections.get(field);
+  return selected?.label === value ? selected.pin : undefined;
+}
+
+function setupAddress(input) {
+  const list = document.createElement("div");
+  const status = document.createElement("div");
+  list.id = input.name + "-choices";
+  list.className = "address-options";
+  list.setAttribute("role", "listbox");
+  list.setAttribute("aria-label", input.labels[0].textContent.trim());
+  status.className = "address-status";
+  status.setAttribute("role", "status");
+  input.closest(".address-field").append(list, status);
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", list.id);
+  input.setAttribute("autocomplete", "off");
+
+  let timer, pending, choices, index;
+  function close() {
+    clearTimeout(timer);
+    pending?.abort();
+    pending = null;
+    input.removeAttribute("aria-busy");
+    index = -1;
+    choices = [];
+    list.hidden = true;
+    list.replaceChildren();
+    status.textContent = "";
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  close();
+  function select(item) {
+    input.value = item.label;
+    selections.set(input.name, item);
+    clearQuote();
+    close();
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(0, 0);
+    input.scrollLeft = 0;
+    status.textContent = item.label;
+  }
+  function render(items) {
+    choices = items.slice(0, 3);
+    if (!choices.length) {
+      status.textContent =
+        "Nenhum resultado. Confira a cidade ou continue digitando.";
+      return;
+    }
+    choices.forEach((item, i) => {
+      const option = document.createElement("div");
+      option.id = list.id + "-" + i;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      const street = document.createElement("strong");
+      street.textContent = item.street;
+      const area = document.createElement("span");
+      area.textContent = item.area;
+      option.append(street, area);
+      option.addEventListener("mousedown", (e) => e.preventDefault());
+      option.addEventListener("click", () => select(item));
+      list.append(option);
+    });
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    status.textContent = "";
+  }
+
+  async function lookup(retry = true) {
+    if (document.activeElement !== input) return;
+    const delay = nextLookup - performance.now();
+    if (delay > 0) {
+      timer = setTimeout(() => lookup(retry), Math.ceil(delay));
+      return;
+    }
+    nextLookup = performance.now() + 1100;
+    const request = new AbortController();
+    pending = request;
+    const timeout = setTimeout(() => request.abort(), 5500);
+    input.setAttribute("aria-busy", "true");
+    try {
+      const res = await fetch(tripAPI + "enderecos", {
+        method: "POST",
+        body: JSON.stringify({ query: input.value.trim() }),
+        signal: request.signal,
+      });
+      if (pending !== request) return;
+      // Apenas uma nova tentativa em caso de indisponibilidade temporária.
+      if (retry && (res.status === 503 || res.status === 429)) {
+        timer = setTimeout(() => lookup(false), 1300);
+        return;
+      }
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (pending === request) render(data.suggestions);
+    } catch {
+      if (pending === request)
+        status.textContent =
+          "Sugestões indisponíveis. Você pode informar o endereço completo.";
+    } finally {
+      clearTimeout(timeout);
+      if (pending === request) {
+        pending = null;
+        input.removeAttribute("aria-busy");
+      }
+    }
+  }
+  function schedule() {
+    close();
+    if (input.value.trim().length >= 3 && !chosenPin(input.name, input.value))
+      timer = setTimeout(lookup, 450);
+  }
+  input.addEventListener("input", () => {
+    selections.delete(input.name);
+    schedule();
+  });
+  input.addEventListener("focus", schedule);
+  input.addEventListener("blur", () => {
+    // A mensagem não deve mover o próximo campo durante um toque.
+    const message = pending ? "" : status.textContent;
+    close();
+    status.textContent = message;
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") return close();
+    if (event.isComposing || !choices.length) return;
+    if (event.key === "Enter" && index >= 0) {
+      event.preventDefault();
+      select(choices[index]);
+    }
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    const n = choices.length;
+    index =
+      event.key === "ArrowDown"
+        ? (index + 1) % n
+        : (index <= 0 ? n : index) - 1;
+    [...list.children].forEach((el, i) =>
+      el.setAttribute("aria-selected", String(i === index)),
+    );
+    input.setAttribute("aria-activedescendant", list.children[index].id);
+    list.children[index].scrollIntoView({ block: "nearest" });
+  });
+  trip.addEventListener("submit", close);
+  $("#particular").addEventListener("toggle", close);
+}
+trip.querySelectorAll(".address-field input").forEach(setupAddress);
+
 trip.onsubmit = async (event) => {
   event.preventDefault();
   clearQuote();
@@ -245,10 +402,15 @@ trip.onsubmit = async (event) => {
   feedback.textContent = "Localizando os endereços e consultando a rota…";
   const timeout = setTimeout(() => pending.abort(), 25000);
   try {
-    const response = await fetch("https://nortear-executivo.grupoiacompartilhado.chatgpt.site/api/viagem", {
+    const response = await fetch(tripAPI + "viagem", {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ pickup: data.pickup, dropoff: data.dropoff }),
+      body: JSON.stringify({
+        pickup: data.pickup,
+        dropoff: data.dropoff,
+        pickupPin: chosenPin("pickup", data.pickup),
+        dropoffPin: chosenPin("dropoff", data.dropoff),
+      }),
       signal: pending.signal,
     });
     const quote = await response.json();
@@ -272,7 +434,9 @@ trip.onsubmit = async (event) => {
     displayQuote(quote.total, data);
   } catch {
     if (activeQuote === pending) {
-      tripError("Não foi possível consultar a rota agora. Tente novamente em instantes ou solicite uma cotação à nossa equipe.");
+      tripError(
+        "Não foi possível consultar a rota agora. Tente novamente em instantes ou solicite uma cotação à nossa equipe.",
+      );
       feedback.append(tripLink(data));
       feedback.scrollIntoView({ block: "nearest" });
     }
