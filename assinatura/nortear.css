@@ -162,7 +162,7 @@ nav .pill {
   color: white;
   background:
     linear-gradient(90deg, #04101bef, #03111f91 35%, transparent 60%),
-    url(viagem.webp) 62% center/cover;
+    url(viagem-azul.webp) 62% center/cover;
   display: grid;
   min-height: clamp(640px, 51vw, 900px);
   padding: 125px 0 78px;
@@ -571,6 +571,15 @@ footer {
 #contato .space {
   padding-bottom: 16px;
 }
+@media (701px <= width <= 1300px) {
+  #inicio {
+    background:
+      linear-gradient(90deg, #04101bf5, #03111faa 36%, transparent 58%),
+      linear-gradient(var(--night), transparent 16vw) bottom/100% 50vw no-repeat,
+      url(viagem-azul.webp) center bottom/100% auto no-repeat,
+      var(--night);
+  }
+}
 @media (max-width: 1000px) {
   .garage,
   .pricing {
@@ -583,7 +592,6 @@ footer {
   }
   #inicio {
     min-height: 600px;
-    background-position: 55% center;
   }
   h1 {
     font-size: 5.6vw;
@@ -681,7 +689,7 @@ footer {
   #inicio {
     background:
       linear-gradient(var(--night), transparent 40%) bottom/100% 77vw no-repeat,
-      url(viagem.webp) right bottom/auto 77vw no-repeat,
+      url(viagem-azul.webp) right bottom/auto 77vw no-repeat,
       var(--night);
     padding: 110px 0 65vw;
     min-height: 0;

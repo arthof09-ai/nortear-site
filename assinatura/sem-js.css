@@ -33,16 +33,16 @@
   margin-bottom: 16px;
 }
 #models button:nth-child(1)::before {
-  background-image: url(ora-05.jpg);
+  background-image: url(ora-05-azul.webp);
 }
 #models button:nth-child(2)::before {
-  background-image: url(yuan-pro.webp);
+  background-image: url(yuan-pro-azul.webp);
 }
 #models button:nth-child(3)::before {
-  background-image: url(aion-y.jpg);
+  background-image: url(aion-y-azul.webp);
 }
 #models button:nth-child(4)::before {
-  background-image: url(dolphin-gs.jpg);
+  background-image: url(dolphin-gs-azul.webp);
 }
 header {
   background: var(--night);
