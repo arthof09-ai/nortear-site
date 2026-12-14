@@ -1,4 +1,4 @@
-name: Verificar link da proposta no Chrome
+name: Verificar frota, proposta e cotação no Chrome
 on:
   push:
     branches: [codex/verificacao-publicacao]
@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: proposta-hforte
       - run: python -m pip install playwright==1.55.0
+      - run: python verificacao-assinatura/fotos.py
       - run: python verificacao-assinatura/pdf_chrome.py
       - run: python verificacao-assinatura/producao.py
         if: always()
