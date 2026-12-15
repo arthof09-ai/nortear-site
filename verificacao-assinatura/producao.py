@@ -30,7 +30,7 @@ def testar(browser):
         terms = page.locator(".terms")
         terms.locator("summary").click()
         copy = " ".join(terms.inner_text().split())
-        assert "400 metros por minuto de espera" in copy and "10 minutos" in copy
+        assert ("cada minuto de espera consome 400 metros" in copy or "400 metros por minuto de espera" in copy) and "10 minutos" in copy
         assert "10 quilômetros" in copy and "500 m" not in copy and " km" not in copy
         assert "Renovação integral da franquia" in copy and "todos os quilômetros contratados" in copy
         assert "pelo uso real" in copy and "saldo" not in copy and "não passam" not in copy
