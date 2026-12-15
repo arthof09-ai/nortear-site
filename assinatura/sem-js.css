@@ -33,16 +33,16 @@
   margin-bottom: 16px;
 }
 #models button:nth-child(1)::before {
-  background-image: url(ora-05-azul.webp);
+  background-image: url(ora-05-azul.webp?v=9ff0fb4e57);
 }
 #models button:nth-child(2)::before {
-  background-image: url(yuan-pro-azul.webp);
+  background-image: url(yuan-pro-azul.webp?v=3d4593abe3);
 }
 #models button:nth-child(3)::before {
-  background-image: url(aion-y-azul.webp);
+  background-image: url(aion-y-azul.webp?v=f1f19a41df);
 }
 #models button:nth-child(4)::before {
-  background-image: url(dolphin-gs-azul.webp);
+  background-image: url(dolphin-gs-azul.webp?v=f4c1ee0a8c);
 }
 header {
   background: var(--night);
