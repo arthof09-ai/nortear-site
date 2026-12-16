@@ -20,19 +20,16 @@ def verificar_rotas():
         form.locator("[name=time]").fill("10:30")
         form.locator("select").select_option("1")
         for name, destination in [
-            ("hotel", "Mar Hotel Conventions, Recife"),
-            ("hotel-curto", "Mar Hotel, Recife"),
             ("caruaru", "Caruaru"),
-            ("caruaru-uf", "Caruaru, PE"),
-            ("caruaru-estado", "Caruaru, Pernambuco"),
-            ("caruaru-centro", "Centro, Caruaru, PE"),
-            ("caruaru-cidade", "Caruaru - PE"),
-            ("caruaru-prefeitura", "Prefeitura de Caruaru, Caruaru, PE"),
+            ("joao-pessoa", "João Pessoa"),
+            ("gravata", "Gravatá"),
+            ("porto", "Porto de Galinhas"),
+            ("olinda", "Olinda"),
         ]:
-            start, end = "Hotel Atlante Plaza, Recife", destination
+            start, end = "Atlante Plaza", destination
             form.locator("[name=pickup]").fill(start)
             form.locator("[name=dropoff]").fill(end)
-            if name in ("caruaru", "caruaru-centro"):
+            if name in ("caruaru", "joao-pessoa"):
                 page.wait_for_timeout(3600)
                 options = form.locator("#dropoff-choices [role=option]")
                 print("Sugestões", name, options.all_inner_texts(), flush=True)

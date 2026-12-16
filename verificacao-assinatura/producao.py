@@ -76,6 +76,8 @@ def testar(browser):
 
 
 if __name__ == "__main__":
+    from locais import conferir
+    conferir()
     from cotacoes import verificar_rotas
     verificar_rotas()
     with sync_playwright() as pw:
