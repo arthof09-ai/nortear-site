@@ -41,6 +41,28 @@ test("Inclui a chegada uma vez antes de arredondar e devolve somente o total", a
   assert.equal(calls.length, 3);
   assert.equal(res.headers.get("Cache-Control"), "no-store");
 });
+test("Define a faixa pelo trajeto sem a chegada e aplica uma tarifa ao percurso inteiro", async (t) => {
+  const env = { ...settings, TARIFA_PARTICULAR_LONGA_CENTAVOS: "77" };
+  let distance;
+  t.mock.method(globalThis, "fetch", async (url) =>
+    url.includes("photon")
+      ? places(url)
+      : Response.json({ code: "Ok", routes: [{ distance }] }),
+  );
+  for (const [meters, total] of [
+    [95_000, 129],
+    [99_999, 135],
+    [100_000, 135],
+    [100_000.1, 85],
+    [145_000, 119],
+  ]) {
+    distance = meters;
+    assert.deepEqual(await (await call(payload, env)).json(), { total });
+  }
+  // Uma falha de configuração não deve gerar uma cobrança na faixa errada.
+  assert.equal((await call()).status, 503);
+});
+
 test("Aceita trajetos curtos sem cobrar uma rota inválida", async (t) => {
   let distance = 200;
   t.mock.method(globalThis, "fetch", async (url) =>

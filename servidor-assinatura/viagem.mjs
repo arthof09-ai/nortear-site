@@ -274,8 +274,8 @@ export async function quote(request, env) {
     to = data.dropoff.trim();
   if (from.toLowerCase() === to.toLowerCase())
     return json({ error: "same" }, 422);
-  const rate = Number(env.TARIFA_PARTICULAR_CENTAVOS);
-  if (!Number.isSafeInteger(rate) || rate <= 0)
+  const standardRate = Number(env.TARIFA_PARTICULAR_CENTAVOS);
+  if (!Number.isSafeInteger(standardRate) || standardRate <= 0)
     return json({ error: "unavailable" }, 503);
   try {
     const start = await resolveAddress(from, data.pickupPin, signal, env);
@@ -285,6 +285,12 @@ export async function quote(request, env) {
     if (start === end) return json({ error: "same" }, 422);
     const meters = await drive(start, end, signal);
     if (meters === null || meters <= 0) return json({ error: "route" }, 422);
+    // Só o trajeto define a faixa. A mesma tarifa vale para toda a viagem.
+    const rate = meters > 100_000
+      ? Number(env.TARIFA_PARTICULAR_LONGA_CENTAVOS)
+      : standardRate;
+    if (!Number.isSafeInteger(rate) || rate <= 0)
+      return json({ error: "unavailable" }, 503);
     const arrivalMeters = 10_000;
     const total = Math.round(((meters + arrivalMeters) * rate) / 100_000);
     if (!Number.isSafeInteger(total) || total <= 0)
