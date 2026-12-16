@@ -66,16 +66,20 @@ with sync_playwright() as pw:
         logos = p.locator(".brand img")
         assert logos.count()==2
         for j in range(2):
-            assert logos.nth(j).get_attribute("src")=="norte.svg?v=4ajustada"
+            assert logos.nth(j).get_attribute("src")=="marca-v4-ajustada.svg"
             assert logos.nth(j).evaluate("i=>i.complete && i.naturalWidth>0")
             p.locator(".brand").nth(j).screenshot(path=f"capturas/marca-{width}-{j}.png")
-        assert p.locator('link[rel=icon]').get_attribute("href")=="icone-v4.svg"
+        assert p.locator('link[type="image/svg+xml"]').get_attribute("href")=="favicon-v4-ajustada.svg"
         if width==360:
             for src, checksum in [
-                ("norte.svg?v=4ajustada","0c35ca3d93a25b350c61f50f15d18228501617a51b4234307051d5b1ec41dcde"),
-                ("icone-v4.svg","19580d110d8df294b85f16b2ed51b316e7a48ed0d6d37794aaca317fe14c8e99")]:
+                ("marca-v4-ajustada.svg","212c36e28c05ecc2ac503b95d1ba97e9778351ab46e32726bde4c7f945bbfd9c"),
+                ("favicon-v4-ajustada.svg","1f992a73cf4f375dd7e9acda66773bbca754fd4622c0c939822c28e1e72c7ac7")]:
                 r=p.request.get(urljoin(p.url,src))
                 assert r.ok and hashlib.sha256(r.body()).hexdigest()==checksum
         print("Marca e ícone conferidos",width)
         p.close()
     b.close()
+
+# Confere a galeria, imagens de compartilhamento e atalhos públicos.
+from runpy import run_path
+run_path(str(Path(__file__).with_name("galeria.py")))
