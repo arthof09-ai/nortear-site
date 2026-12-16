@@ -9,7 +9,19 @@
       content="Transporte executivo por assinatura para os convidados da sua empresa. Conheça a frota elétrica da Nortear, compare franquias mensais e solicite uma proposta."
     />
     <link rel="preload" as="image" href="viagem-azul.webp?v=c0599f81d3" fetchpriority="high" />
-    <link rel="icon" href="icone-v4.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="nortear-v4-32.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon-v4-ajustada.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="nortear-v4-180.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Nortear — Transporte Executivo" />
+    <meta property="og:description" content="Seu convidado. Nosso cuidado." />
+    <meta property="og:image" content="https://arthof09-ai.github.io/nortear-site/nortear-compartilhar-v4.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nortear — Transporte Executivo. Seu convidado. Nosso cuidado." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://arthof09-ai.github.io/nortear-site/nortear-compartilhar-v4.png" />
     <link
       rel="preload"
       href="fonte.woff2"
@@ -17,17 +29,17 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="nortear.css?v=be6cd3300d" />
+    <link rel="stylesheet" href="nortear.css?v=b1cb1ff6cc" />
     <script defer src="nortear.js?v=2b08f168dd"></script>
     <noscript>
-      <link rel="stylesheet" href="sem-js.css?v=d420413040" />
+      <link rel="stylesheet" href="sem-js.css?v=e39e74c79e" />
     </noscript>
   </head>
   <body>
     <header>
       <div class="wrap bar">
         <a class="brand" href="#inicio"
-          ><img src="norte.svg?v=4ajustada" alt="" />Nortear</a
+          ><img src="marca-v4-ajustada.svg" alt="" />Nortear</a
         >
         <button
           id="menu"
@@ -76,11 +88,14 @@
           </p>
         </div>
         <div class="experience">
-          <img
-            src="embarque-azul.webp"
-            alt="Motorista abre a porta para receber um passageiro"
-            loading="lazy"
-          />
+          <figure>
+            <img
+              src="embarque-azul.webp"
+              alt="Motorista abre a porta para receber um passageiro"
+              loading="lazy"
+            />
+            <figcaption>Imagem ilustrativa</figcaption>
+          </figure>
           <div>
             <div class="tag">A experiência a bordo</div>
             <h3>Receber bem começa antes do embarque.</h3>
@@ -114,40 +129,30 @@
             <div class="photo">
               <img
                 id="vehicle"
-                src="ora-05-azul.webp?v=9ff0fb4e57"
-                alt="GWM Ora 05"
+                src="ora-05-cinza.webp?v=b6c476607b"
+                alt="GWM Ora 05 cinza"
                 loading="lazy"
               />
               <div class="controls">
-                <button aria-label="Modelo anterior">
+                <button aria-label="Veículo anterior">
                   <span class="arrow back"></span></button
-                ><button aria-label="Próximo modelo">
+                ><button aria-label="Próximo veículo">
                   <span class="arrow"></span>
                 </button>
               </div>
             </div>
             <div id="models">
-              <button disabled aria-pressed="true" data-src="ora-05-azul.webp?v=9ff0fb4e57">
-                GWM Ora 05<small
-                  >Conforto de SUV para receber bem em qualquer trajeto.</small
-                >
+              <button disabled aria-pressed="true" data-src="ora-05-cinza.webp?v=b6c476607b">
+                GWM Ora 05 cinza<small>Conforto de SUV para receber bem em qualquer trajeto.</small>
               </button>
-              <button disabled aria-pressed="false" data-src="yuan-pro-azul.webp?v=3d4593abe3">
-                BYD Yuan Pro<small
-                  >Presença discreta e elegante, à altura da recepção da sua
-                  empresa.</small
-                >
+              <button disabled aria-pressed="false" data-src="ora-05-branco.webp?v=1060813daf">
+                GWM Ora 05 branco<small>Linhas suaves e uma presença leve para a chegada do seu convidado.</small>
               </button>
-              <button disabled aria-pressed="false" data-src="aion-y-azul.webp?v=f1f19a41df">
-                GAC Aion Y<small
-                  >Interior amplo para o passageiro descansar ou trabalhar no
-                  caminho.</small
-                >
+              <button disabled aria-pressed="false" data-src="ora-05-preto.webp?v=e45de71e59">
+                GWM Ora 05 preto<small>Elegância discreta para compromissos e eventos.</small>
               </button>
-              <button disabled aria-pressed="false" data-src="dolphin-gs-azul.webp?v=f4c1ee0a8c">
-                BYD Dolphin GS<small
-                  >Ágil na cidade, sem abrir mão do silêncio a bordo.</small
-                >
+              <button disabled aria-pressed="false" data-src="dolphin-gs-preto.webp?v=da9ae26a91">
+                BYD Dolphin preto<small>Ágil na cidade, sem abrir mão do silêncio a bordo.</small>
               </button>
             </div>
           </div>
@@ -455,7 +460,7 @@
             </form>
           </div>
           <footer class="bar">
-            <span class="brand"><img src="norte.svg?v=4ajustada" alt="" />Nortear</span>
+            <span class="brand"><img src="marca-v4-ajustada.svg" alt="" />Nortear</span>
             <span>Transporte Executivo</span>
             <a href="#inicio">Voltar ao início <span class="arrow up" aria-hidden="true"></span></a>
           </footer>

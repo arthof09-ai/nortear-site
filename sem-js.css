@@ -27,22 +27,22 @@
 #models button::before {
   display: block;
   content: "";
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.92;
   border-radius: 16px;
   background: center / cover;
   margin-bottom: 16px;
 }
 #models button:nth-child(1)::before {
-  background-image: url(ora-05-azul.webp?v=9ff0fb4e57);
+  background-image: url(ora-05-cinza.webp?v=b6c476607b);
 }
 #models button:nth-child(2)::before {
-  background-image: url(yuan-pro-azul.webp?v=3d4593abe3);
+  background-image: url(ora-05-branco.webp?v=1060813daf);
 }
 #models button:nth-child(3)::before {
-  background-image: url(aion-y-azul.webp?v=f1f19a41df);
+  background-image: url(ora-05-preto.webp?v=e45de71e59);
 }
 #models button:nth-child(4)::before {
-  background-image: url(dolphin-gs-azul.webp?v=f4c1ee0a8c);
+  background-image: url(dolphin-gs-preto.webp?v=da9ae26a91);
 }
 header {
   background: var(--night);
