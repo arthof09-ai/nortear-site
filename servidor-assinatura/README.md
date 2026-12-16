@@ -15,3 +15,7 @@ A busca incremental usa o Photon com dados do OpenStreetMap. A [política do Nom
 O navegador aguarda 450 milissegundos a partir do terceiro caractere. Os campos compartilham o intervalo de 1,1 segundo e cancelam consultas obsoletas. O Worker também restringe a busca a uma por segundo por instância. A busca considera até vinte candidatos do mapa e devolve no máximo três endereços distintos por proximidade à referência central do Recife. Bairro, número e código postal dependem dos dados disponíveis.
 
 Configure também o segredo independente e aleatório `CHAVE_ENDERECOS` no Worker. Preserve essa chave nas atualizações para manter válidos os pontos já selecionados. A resposta de `POST /api/enderecos` inclui o endereço e um identificador criptografado com AES-GCM. Na cotação o Worker valida que cada ponto corresponde ao texto selecionado. Editar um endereço descarta apenas a seleção daquele campo. Os identificadores ficam fora do WhatsApp.
+
+## Nomes sem complemento
+
+A consulta por nome exato e a primeira sugestão compartilham a mesma referência geográfica no servidor. O índice de sedes municipais do Nordeste aceita nomes com ou sem acentos e com UF ou estado por extenso. Entre homônimos, vale a proximidade de Recife, salvo quando o usuário indica o estado. A fonte e a licença estão em `municipios.mjs`. Porto de Galinhas e o Hotel Atlante Plaza em Boa Viagem usam pontos de referência do OpenStreetMap. Endereços mais específicos continuam nos provedores habituais. O roteiro rodoviário continua sendo consultado a cada cotação.

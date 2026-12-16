@@ -2,6 +2,7 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 const output = new URL("../dist/server/", import.meta.url);
 const service = await readFile(new URL("viagem.mjs", import.meta.url), "utf8");
+const gazetteer = await readFile(new URL("municipios.mjs", import.meta.url), "utf8");
 const handler = `
 export default {
   async fetch(request, env) {
@@ -20,6 +21,8 @@ export default {
 await mkdir(output, { recursive: true });
 await writeFile(
   new URL("index.js", output),
-  service.replace("export async function quote", "async function quote") +
+  service
+    .replace('import { municipalities } from "./municipios.mjs";', gazetteer.trim())
+    .replace("export async function quote", "async function quote") +
     handler,
 );

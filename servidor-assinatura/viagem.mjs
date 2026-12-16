@@ -1,3 +1,5 @@
+import { municipalities } from "./municipios.mjs";
+
 const pages = "https://arthof09-ai.github.io";
 // Somente este serviço consulta mapas. Nunca devolva as respostas dos provedores.
 const headers = {
@@ -70,6 +72,8 @@ async function nominatim(address, signal) {
 }
 
 async function locate(address, signal) {
+  const exact = regional.get(placeKey(address));
+  if (exact) return exact.coords;
   let foundResponse = false;
   for (const provider of [photon, nominatim]) {
     try {
@@ -116,7 +120,8 @@ function candidate({ properties: p, geometry }) {
   const coords = point(lon, lat);
   if (!coords) return;
   const street = distinct([p.name, p.street, p.housenumber]);
-  const city = p.city || p.town || p.county;
+  const isCity = p.type === "city" || p.type === "town";
+  const city = p.city || p.town || (isCity ? p.name : p.county);
   const district = p.district || p.suburb || p.locality || p.neighbourhood;
   const state = uf.get(p.state) || p.state || (city === "Recife" ? "PE" : "");
   const region = [distinct([district, city]), state]
@@ -125,15 +130,64 @@ function candidate({ properties: p, geometry }) {
   const area = distinct([region, p.postcode]);
   const label = distinct([street, area]);
   if (!street || !city || label.length > 200) return;
-  // Haversine a partir da referência da busca em Recife. Basta ordenar o termo a.
+  return { street, area, label, coords, rank: proximity(lon, lat) };
+}
+
+// O mesmo resultado alimenta a lista e o envio sem seleção. Somente o nome
+// completo (com ou sem UF) tem prioridade sobre ruas e estabelecimentos.
+function placeKey(value) {
+  return normalizeStreet(value)
+    .replace(/[\s,–—-]+/g, " ")
+    .trim();
+}
+
+const regional = new Map();
+function registerPlace(place, names) {
+  for (const name of names) {
+    const key = placeKey(name);
+    const previous = regional.get(key);
+    if (!previous || place.rank < previous.rank) regional.set(key, place);
+  }
+}
+function proximity(lon, lat) {
   const rad = Math.PI / 180;
-  const rank =
+  return (
     Math.sin(((lat + 8.06) * rad) / 2) ** 2 +
     Math.cos(-8.06 * rad) *
       Math.cos(lat * rad) *
-      Math.sin(((lon + 34.88) * rad) / 2) ** 2;
-  return { street, area, label, coords, rank };
+      Math.sin(((lon + 34.88) * rad) / 2) ** 2
+  );
 }
+
+const stateNames = new Map([...uf].map(([name, code]) => [code, name]));
+for (const line of municipalities.split("\n")) {
+  const [city, state, x, y] = line.split("|");
+  const lon = Number(x), lat = Number(y);
+  const area = stateNames.get(state);
+  const label = city + " - " + state;
+  registerPlace(
+    { street: city, area, label, coords: point(lon, lat), rank: proximity(lon, lat) },
+    [city, label, city + " " + area],
+  );
+}
+
+// Pontos públicos do OpenStreetMap confirmados no Photon. O hotel homônimo
+// em outra cidade e os endereços específicos continuam disponíveis por extenso.
+function landmark(street, area, lon, lat, aliases) {
+  const label = street + ", " + area;
+  registerPlace(
+    { street, area, label, coords: point(lon, lat), rank: proximity(lon, lat) },
+    [street, label, ...aliases],
+  );
+}
+landmark("Hotel Atlante Plaza", "Boa Viagem, Recife - PE", -34.9018418, -8.1363075,
+  ["Atlante Plaza", "Hotel Atlante Plaza"].flatMap((name) =>
+    [name, name + " Recife", name + " Recife PE", name + " Recife Pernambuco"],
+  ),
+);
+landmark("Porto de Galinhas", "Ipojuca - PE", -35.0049962, -8.5046818,
+  ["Porto de Galinhas PE", "Porto de Galinhas Pernambuco", "Porto de Galinhas Ipojuca"],
+);
 
 // O ponto fica vinculado ao texto e não pode ser alterado pelo navegador.
 const bytes = new TextEncoder();
@@ -204,6 +258,11 @@ async function suggest(query, signal, env) {
   nextSuggestion = now + 1000;
   let stage = "provider";
   try {
+    const exact = regional.get(placeKey(query));
+    if (exact) {
+      stage = "point";
+      return json({ suggestions: [await seal(await pinKey(env), exact)] });
+    }
     const params = new URLSearchParams({
       q: query.trim(),
       lat: "-8.06",

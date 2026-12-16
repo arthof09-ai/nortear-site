@@ -178,3 +178,64 @@ test("Ordena três endereços distintos, respeita o intervalo e usa os pontos es
   );
   assert.equal(calls.length, 2);
 });
+
+test("Nome digitado e sugestão apontam para a mesma sede e o mesmo hotel", async (t) => {
+  const env = { ...settings, CHAVE_ENDERECOS: "chave-de-teste" };
+  let now = Date.now();
+  t.mock.method(Date, "now", () => (now += 1200));
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    requests.push(new URL(url).pathname);
+    return Response.json({ code: "Ok", routes: [{ distance: 5000 }] });
+  });
+  async function first(query) {
+    const res = await quote(new Request("https://example.test/api/enderecos", {
+      method: "POST", body: JSON.stringify({ query }),
+    }), env);
+    const { suggestions } = await res.json();
+    assert.ok(suggestions[0].pin);
+    assert.equal(suggestions[0].coords, undefined);
+    return suggestions[0];
+  }
+  const pickup = "Atlante Plaza";
+  const hotel = await first(pickup);
+  assert.equal(hotel.label, "Hotel Atlante Plaza, Boa Viagem, Recife - PE");
+  for (const [dropoff, label, point] of [
+    ["João Pessoa", "João Pessoa - PB", "-34.8641,-7.11509"],
+    [" JOAO  PESSOA, pb ", "João Pessoa - PB", "-34.8641,-7.11509"],
+    ["Caruaru", "Caruaru - PE", "-35.9699,-8.28455"],
+    ["Caruaru, Pernambuco", "Caruaru - PE", "-35.9699,-8.28455"],
+    ["Gravatá", "Gravatá - PE", "-35.5675,-8.21118"],
+    ["Porto de Galinhas", "Porto de Galinhas, Ipojuca - PE", "-35.0049962,-8.5046818"],
+    ["Olinda", "Olinda - PE", "-34.8545,-8.01017"],
+    ["Paulista", "Paulista - PE", "-34.8684,-7.93401"],
+    ["Paulista - PB", "Paulista - PB", "-37.6185,-6.59138"],
+  ]) {
+    const dest = await first(dropoff);
+    assert.equal(dest.label, label);
+    requests.length = 0;
+    const typed = await call({ pickup, dropoff }, env);
+    const selected = await call({
+      pickup: hotel.label, pickupPin: hotel.pin,
+      dropoff: dest.label, dropoffPin: dest.pin,
+    }, env);
+    const expected = "/route/v1/driving/-34.9018418,-8.1363075;" + point;
+    assert.deepEqual(requests, [expected, expected]);
+    assert.equal(typed.status, 200);
+    assert.deepEqual(await typed.json(), await selected.json());
+  }
+});
+
+test("Uma rua ou um hotel em outra cidade não perde o complemento informado", async (t) => {
+  const queries = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    const query = new URL(url).searchParams.get("q");
+    if (!query) return Response.json({ code: "Ok", routes: [{ distance: 5000 }] });
+    queries.push(query);
+    return places(url);
+  });
+  const pickup = "Atlante Plaza Residence, João Pessoa";
+  const dropoff = "Rua João Pessoa, Recife";
+  await call({ pickup, dropoff });
+  assert.deepEqual(queries, [pickup, dropoff]);
+});
