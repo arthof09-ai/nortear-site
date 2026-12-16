@@ -28,7 +28,7 @@ function places(url) {
     ],
   });
 }
-test("Usa apenas o trajeto informado pelo roteador e devolve somente o total", async (t) => {
+test("Inclui a chegada uma vez antes de arredondar e devolve somente o total", async (t) => {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url) => {
     calls.push(url);
@@ -37,10 +37,22 @@ test("Usa apenas o trajeto informado pelo roteador e devolve somente o total", a
     return Response.json({ code: "Ok", routes: [{ distance: 12540.6 }] });
   });
   const res = await call();
-  assert.deepEqual(await res.json(), { total: 15 });
+  assert.deepEqual(await res.json(), { total: 28 });
   assert.equal(calls.length, 3);
   assert.equal(res.headers.get("Cache-Control"), "no-store");
 });
+test("Aceita trajetos curtos sem cobrar uma rota inválida", async (t) => {
+  let distance = 200;
+  t.mock.method(globalThis, "fetch", async (url) =>
+    url.includes("photon")
+      ? places(url)
+      : Response.json({ code: "Ok", routes: [{ distance }] }),
+  );
+  assert.deepEqual(await (await call()).json(), { total: 13 });
+  distance = 0;
+  assert.equal((await call()).status, 422);
+});
+
 test("Recusa entradas incompletas e idênticas e tarifa ausente sem chamar provedores", async (t) => {
   const mock = t.mock.method(globalThis, "fetch", async () => {
     throw new Error();
@@ -71,7 +83,7 @@ test("Usa outro provedor quando necessário", async (t) => {
       return new Response(null, { status: 503 });
     return Response.json({ code: "Ok", routes: [{ distance: 5000 }] });
   });
-  assert.deepEqual(await (await call()).json(), { total: 6 });
+  assert.deepEqual(await (await call()).json(), { total: 18 });
 });
 
 test("Aceita POST simples do Pages e rejeita outra origem", async () => {
@@ -137,7 +149,7 @@ test("Ordena três endereços distintos, respeita o intervalo e usa os pontos es
     pickupPin: a.pin,
     dropoffPin: b.pin,
   };
-  assert.deepEqual(await (await send("viagem", data)).json(), { total: 12 });
+  assert.deepEqual(await (await send("viagem", data)).json(), { total: 25 });
   assert.equal(
     (await send("viagem", { ...data, pickup: "Outro local" })).status,
     422,

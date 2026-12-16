@@ -284,9 +284,9 @@ export async function quote(request, env) {
     if (!end) return json({ error: "dropoff" }, 422);
     if (start === end) return json({ error: "same" }, 422);
     const meters = await drive(start, end, signal);
-    if (meters === null) return json({ error: "route" }, 422);
-    // Só o trajeto rodoviário. O orçamento segue o arredondamento para reais inteiros.
-    const total = Math.round((meters * rate) / 100000);
+    if (meters === null || meters <= 0) return json({ error: "route" }, 422);
+    const arrivalMeters = 10_000;
+    const total = Math.round(((meters + arrivalMeters) * rate) / 100_000);
     if (!Number.isSafeInteger(total) || total <= 0)
       return json({ error: "route" }, 422);
     return json({ total });
