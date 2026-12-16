@@ -256,7 +256,25 @@ aside {
   overflow: hidden;
   gap: 0;
 }
+.experience figure {
+  position: relative;
+  align-self: stretch;
+  margin: 0;
+}
+.experience figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgb(8 19 29 / 48%);
+  color: rgb(255 255 255 / 76%);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+}
 .experience img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -311,17 +329,18 @@ ul li:before {
 #vehicle {
   display: block;
   width: 100%;
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.92;
   object-fit: cover;
   border-radius: 20px;
 }
 .controls {
   position: absolute;
   right: 20px;
-  bottom: 20px;
+  bottom: -19px;
   gap: 8px;
 }
 .controls button {
+  box-shadow: 0 0 0 3px var(--mist);
   border-radius: 50%;
   background: var(--night);
   color: white;
@@ -765,7 +784,6 @@ footer {
   }
   .controls {
     right: 10px;
-    bottom: 10px;
   }
   #models button {
     padding-block: 13px;
