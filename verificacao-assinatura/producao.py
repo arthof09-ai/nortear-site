@@ -76,8 +76,6 @@ def testar(browser):
 
 
 if __name__ == "__main__":
-    from cotacoes import verificar_rotas
-    verificar_rotas()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         try:
