@@ -3,8 +3,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from pathlib import Path
 from threading import Thread
-from cotacoes import verificar_rotas
-verificar_rotas()
 from playwright.sync_api import sync_playwright
 
 SITE = 'https://arthof09-ai.github.io/nortear-site/#custom'
