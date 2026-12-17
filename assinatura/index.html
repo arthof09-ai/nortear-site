@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nortear — Transporte Executivo</title>
+    <meta
+      name="description"
+      content="Transporte executivo por assinatura para os convidados da sua empresa. Conheça a frota elétrica da Nortear, compare franquias mensais e solicite uma proposta."
+    />
+    <link rel="preload" as="image" href="viagem-azul.webp?v=c0599f81d3" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="32x32" href="nortear-v4-32.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon-v4-ajustada.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="nortear-v4-180.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Nortear — Transporte Executivo" />
+    <meta property="og:description" content="Seu convidado. Nosso cuidado." />
+    <meta property="og:image" content="https://arthof09-ai.github.io/nortear-site/nortear-compartilhar-v4.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nortear — Transporte Executivo. Seu convidado. Nosso cuidado." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://arthof09-ai.github.io/nortear-site/nortear-compartilhar-v4.png" />
+    <link
+      rel="preload"
+      href="fonte.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="nortear.css?v=b1cb1ff6cc" />
+    <script defer src="nortear.js?v=2b08f168dd"></script>
+    <noscript>
+      <link rel="stylesheet" href="sem-js.css?v=e39e74c79e" />
+    </noscript>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#inicio"
+          ><img src="marca-v4-ajustada.svg" alt="" />Nortear</a
+        >
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="links"
+          aria-label="Menu principal"
+        >
+          <i></i><i></i>
+        </button>
+        <nav id="links">
+          <a href="#inicio">Início</a><a href="#servico">O serviço</a
+          ><a href="#frota">Frota</a><a href="#planos">Planos</a
+          ><a class="pill" href="#contato"
+            >Fale conosco <span class="arrow"></span
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="inicio">
+        <div class="wrap intro">
+          <div class="tag">Transporte executivo corporativo</div>
+          <h1>Seu convidado.<br />Nosso cuidado.</h1>
+          <p>
+            Uma assinatura para todas as viagens de quem sua empresa recebe.
+            Frota elétrica, motorista uniformizado e uma só fatura por mês.
+          </p>
+          <a class="pill" href="#servico"
+            >Conheça o serviço <span class="arrow down"></span
+          ></a>
+        </div>
+      </section>
+      <section id="servico" class="wrap space">
+        <div class="eyebrow">A Nortear</div>
+        <div class="columns">
+          <h2>
+            Da chegada ao<br />
+            último compromisso.
+          </h2>
+          <p>
+            A Nortear leva e busca seus convidados em aeroportos, hotéis,
+            reuniões e eventos. Para agendar uma corrida, informe o nome do
+            passageiro, a data, o horário, o local de embarque e o destino.
+            Consulte a Nortear pelo <a class="inline-link" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20saber%20como%20agendar%20uma%20corrida%20para%20um%20convidado%20da%20minha%20empresa.">WhatsApp</a>
+            para saber como enviar o pedido e com que antecedência.
+          </p>
+        </div>
+        <div class="experience">
+          <figure>
+            <img
+              src="embarque-azul.webp"
+              alt="Motorista abre a porta para receber um passageiro"
+              loading="lazy"
+            />
+            <figcaption>Imagem ilustrativa</figcaption>
+          </figure>
+          <div>
+            <div class="tag">A experiência a bordo</div>
+            <h3>Receber bem começa antes do embarque.</h3>
+            <ul>
+              <li>
+                O motorista uniformizado chega 15 minutos antes do horário marcado para cada embarque.
+              </li>
+              <li>Abre a porta para o convidado e ajuda com a bagagem.</li>
+              <li>
+                Durante a viagem, há água gelada e guaraná no cooler a bordo.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <p>
+            Com sede em <strong>Recife</strong>, atendemos também em outros
+            estados. Toda viagem consome a quilometragem do plano.
+          </p>
+        </div>
+      </section>
+      <section id="frota">
+        <div class="wrap space">
+          <div class="eyebrow">Frota</div>
+          <h2>Movimento 100% elétrico.</h2>
+          <div class="garage">
+            <div class="photo">
+              <img
+                id="vehicle"
+                src="ora-05-cinza.webp?v=b6c476607b"
+                alt="GWM Ora 05 cinza"
+                loading="lazy"
+              />
+              <div class="controls">
+                <button aria-label="Veículo anterior">
+                  <span class="arrow back"></span></button
+                ><button aria-label="Próximo veículo">
+                  <span class="arrow"></span>
+                </button>
+              </div>
+            </div>
+            <div id="models">
+              <button disabled aria-pressed="true" data-src="ora-05-cinza.webp?v=b6c476607b">
+                GWM Ora 05 cinza<small>Conforto de SUV para receber bem em qualquer trajeto.</small>
+              </button>
+              <button disabled aria-pressed="false" data-src="ora-05-branco.webp?v=1060813daf">
+                GWM Ora 05 branco<small>Linhas suaves e uma presença leve para a chegada do seu convidado.</small>
+              </button>
+              <button disabled aria-pressed="false" data-src="ora-05-preto.webp?v=e45de71e59">
+                GWM Ora 05 preto<small>Elegância discreta para compromissos e eventos.</small>
+              </button>
+              <button disabled aria-pressed="false" data-src="dolphin-gs-preto.webp?v=da9ae26a91">
+                BYD Dolphin preto<small>Ágil na cidade, sem abrir mão do silêncio a bordo.</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="planos" class="wrap space">
+        <div class="eyebrow">Planos e viagens</div>
+        <details id="particular">
+          <summary>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="7" cy="25" r="3.5" />
+              <path d="M10.5 25H24a4.5 4.5 0 0 0 0-9H9a4.5 4.5 0 0 1 0-9h5M28 9c0 4-5.5 9-5.5 9S17 13 17 9a5.5 5.5 0 1 1 11 0Z"/>
+              <circle cx="22.5" cy="9" r="1.5"/>
+            </svg>
+            <span><b>Viagem Particular</b>Uma viagem, sem assinatura</span>
+            <span class="trip-action">Consultar valor</span>
+          </summary>
+          <div class="trip-body">
+            <form id="trip" autocomplete="off">
+              <div class="trip-addresses">
+                <div class="address-field">
+                  <label for="trip-pickup">Local de embarque</label>
+                  <input id="trip-pickup" name="pickup" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </div>
+                <div class="address-field">
+                  <label for="trip-dropoff">Local de desembarque</label>
+                  <input id="trip-dropoff" name="dropoff" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+                </div>
+              </div>
+              <div class="trip-when">
+                <label>Data<input type="date" name="date" required></label>
+                <label>Hora<input type="time" name="time" required></label>
+                <label>Pessoas
+                  <select name="people" required>
+                    <option value="1">1 pessoa</option>
+                    <option value="2">2 pessoas</option>
+                    <option value="3">3 pessoas</option>
+                    <option value="4">4 pessoas</option>
+                  </select>
+                </label>
+              </div>
+              <div class="trip-bottom">
+                <button type="submit" class="pill">Calcular valor</button>
+                <p>Ao digitar, você recebe sugestões dos serviços de mapas.<br>
+                  Dados de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> e colaboradores.
+                </p>
+              </div>
+            </form>
+            <div id="trip-feedback" aria-live="polite" aria-atomic="true"></div>
+            <noscript>
+              <a class="pill" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20uma%20viagem%20particular.">Solicitar orçamento pelo WhatsApp</a>
+            </noscript>
+          </div>
+        </details>
+        <div class="columns">
+          <h2>
+            Uma franquia para<br />
+            o mês inteiro.
+          </h2>
+          <p>
+            Escolha a distância mensal para os deslocamentos dos seus
+            convidados. Quanto maior a franquia, menor o valor do seu
+            quilômetro.
+          </p>
+        </div>
+        <div class="pricing">
+          <div id="list">
+            <details>
+              <summary>
+                <b>500 km</b><span>R$ 4,70/km</span
+                ><strong>R$ 2.350<small>/mês</small></strong>
+              </summary>
+              <a
+                class="pill"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20no%20plano%20de%20500%20quil%C3%B4metros%20por%20R%24%202.350%20mensais.%20Poderiam%20enviar%20uma%20proposta%20para%20minha%20empresa%3F"
+                >Tenho interesse neste plano <span class="arrow"></span
+              ></a>
+            </details>
+            <details>
+              <summary>
+                <b>1.000 km</b><span>R$ 4,65/km</span
+                ><strong>R$ 4.650<small>/mês</small></strong>
+              </summary>
+              <a
+                class="pill"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20no%20plano%20de%201.000%20quil%C3%B4metros%20por%20R%24%204.650%20mensais.%20Poderiam%20enviar%20uma%20proposta%20para%20minha%20empresa%3F"
+                >Tenho interesse neste plano <span class="arrow"></span
+              ></a>
+            </details>
+            <details>
+              <summary>
+                <b>1.500 km</b><span>R$ 4,60/km</span
+                ><strong>R$ 6.900<small>/mês</small></strong>
+              </summary>
+              <a
+                class="pill"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20no%20plano%20de%201.500%20quil%C3%B4metros%20por%20R%24%206.900%20mensais.%20Poderiam%20enviar%20uma%20proposta%20para%20minha%20empresa%3F"
+                >Tenho interesse neste plano <span class="arrow"></span
+              ></a>
+            </details>
+            <details>
+              <summary>
+                <b>2.000 km</b><span>R$ 4,50/km</span
+                ><strong>R$ 9.000<small>/mês</small></strong>
+              </summary>
+              <a
+                class="pill"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20no%20plano%20de%202.000%20quil%C3%B4metros%20por%20R%24%209.000%20mensais.%20Poderiam%20enviar%20uma%20proposta%20para%20minha%20empresa%3F"
+                >Tenho interesse neste plano <span class="arrow"></span
+              ></a>
+            </details>
+            <details>
+              <summary>
+                <b>2.500 km</b><span>R$ 4,40/km</span
+                ><strong>R$ 11.000<small>/mês</small></strong>
+              </summary>
+              <a
+                class="pill"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20no%20plano%20de%202.500%20quil%C3%B4metros%20por%20R%24%2011.000%20mensais.%20Poderiam%20enviar%20uma%20proposta%20para%20minha%20empresa%3F"
+                >Tenho interesse neste plano <span class="arrow"></span
+              ></a>
+            </details>
+            <details id="custom">
+              <summary>
+                <b>Personalizado</b><span>Simular franquia</span>
+              </summary>
+              <p id="steps">
+                Acima de 2.500 quilômetros, cada acréscimo de 500 quilômetros reduz a tarifa em
+                R$&nbsp;0,10 por quilômetro. De 7.000 quilômetros em diante, a tarifa
+                permanece em R$&nbsp;3,50 por quilômetro.
+              </p>
+              <label
+                >Quilômetros por mês<input
+                  aria-describedby="steps"
+                  id="km"
+                  inputmode="numeric"
+                  placeholder="Ex. 3.000"
+              /></label>
+              <div id="result" aria-live="polite"></div>
+              <noscript>
+                <a class="pill" href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Tenho%20interesse%20em%20um%20plano%20personalizado%20para%20minha%20empresa.">Solicitar plano personalizado <span class="arrow"></span></a>
+              </noscript>
+            </details>
+          </div>
+          <aside>
+            <div class="tag">Estimativa mensal</div>
+            <h3>Qual plano escolher?</h3>
+            <p>
+              Para calcular a distância média, considere apenas o trajeto do passageiro, do embarque ao destino.
+            </p>
+            <form id="estimate">
+              <label
+                >Corridas por mês<input
+                  name="rides"
+                  type="number"
+                  required
+                  min="1"
+                  max="1000000"
+                  placeholder="Ex. 30"
+              /></label>
+              <label
+                >Distância média do trajeto em quilômetros<input
+                  name="distance"
+                  type="number"
+                  min="0.01"
+                  max="100000"
+                  step="0.01"
+                  required
+                  placeholder="Ex. 20"
+              /></label>
+              <button class="pill">
+                Estimar franquia <span class="arrow"></span>
+              </button>
+            </form>
+            <div id="tip" aria-live="polite"></div>
+          </aside>
+        </div>
+        <details class="terms">
+          <summary>Condições da assinatura</summary>
+          <ol>
+            <li>
+              <strong>Sem taxa de adesão</strong>
+              Sua empresa não precisa reservar uma verba extra para começar.
+              No plano de 500 quilômetros, por exemplo, a primeira mensalidade é de
+              R$&nbsp;2.350, sem acréscimo pela adesão.
+            </li>
+            <li>
+              <strong>Relatório mensal</strong>
+              O relatório de uso da franquia acompanha a fatura. Sua equipe
+              pode comparar o consumo com o que planejou e prever quantos
+              quilômetros precisará no mês seguinte.
+            </li>
+            <li>
+              <strong>Pedágio e estacionamento</strong>
+              Essas despesas são cobradas pelo valor gasto e discriminadas na
+              mesma fatura. A equipe financeira pode conferir cada valor sem precisar
+              reunir cobranças separadas.
+            </li>
+            <li>
+              <strong>Corrida excepcional</strong>
+              A Nortear providencia e paga o transporte alternativo. Seu
+              convidado pode seguir viagem sem que sua equipe precise buscar
+              outro motorista ou assumir uma nova despesa.
+            </li>
+            <li>
+              <strong>Tempo de espera</strong>
+              Os primeiros 10 minutos de espera são gratuitos, o que dá ao
+              convidado uma margem para concluir uma reunião sem consumir a
+              franquia. Depois desse período, descontamos da franquia
+              400 metros por minuto de espera.
+            </li>
+            <li>
+              <strong>Quilômetro extra</strong>
+              Mesmo depois de usar toda a franquia, sua empresa pode manter
+              a agenda de viagens por R$&nbsp;5,00 a cada quilômetro adicional.
+              Por exemplo, 20 quilômetros extras custam R$&nbsp;100,00.
+            </li>
+            <li>
+              <strong>Renovação integral da franquia</strong>
+              Sua empresa começa cada mês com todos os quilômetros contratados.
+              O relatório mensal ajuda a dimensionar o plano pelo uso real do serviço.
+            </li>
+            <li>
+              <strong>Chegada antecipada</strong>
+              Além do trajeto do passageiro, cada corrida consome 10 quilômetros da
+              franquia para o deslocamento até o local de embarque. Isso
+              garante que o motorista chegue 15 minutos antes do horário
+              marcado e já esteja à espera do seu convidado.
+            </li>
+            <li>
+              <strong>Ampliação da franquia</strong>
+              Sua empresa pode ampliar a franquia a qualquer momento. Se um
+              evento trouxer mais convidados do que o previsto, é possível
+              ajustar o plano sem esperar pelo próximo mês.
+            </li>
+          </ol>
+        </details>
+      </section>
+      <section id="contato">
+        <div class="wrap space">
+          <div class="eyebrow">Contato</div>
+          <div class="columns">
+            <div>
+              <h2>
+                Vamos planejar<br />
+                suas viagens?
+              </h2>
+              <p>
+                Solicite uma proposta pelo formulário. Conte um pouco sobre a rotina de viagens da sua empresa.
+              </p>
+              <details class="channels">
+                <summary>Outros canais de contato</summary>
+              <a
+                class="direct"
+                href="https://wa.me/5581999712755?text=Ol%C3%A1%2C%20Nortear%21%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20transporte%20executivo%20para%20minha%20empresa."
+                >WhatsApp · (81) 99971-2755 <span class="arrow"></span
+              ></a>
+              <a class="direct" href="mailto:nortearexecutivo@gmail.com"
+                >nortearexecutivo@gmail.com <span class="arrow"></span
+              ></a>
+              </details>
+            </div>
+            <form
+              id="contact"
+              method="post"
+              action="https://formsubmit.co/nortearexecutivo@gmail.com"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="Solicitação de proposta — Nortear"
+              />
+              <input type="hidden" name="_captcha" value="true" />
+              <input type="hidden" name="_template" value="table" />
+              <label
+                >Empresa<input
+                  name="Empresa"
+                  required
+                  autocomplete="organization"
+              /></label>
+              <label
+                >Nome<input name="Nome" required autocomplete="name"
+              /></label>
+              <label
+                >Telefone/WhatsApp<input
+                  name="Telefone/WhatsApp"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+              /></label>
+              <label
+                >Mensagem<textarea
+                  name="Mensagem"
+                  rows="3"
+                  placeholder="Como podemos ajudar?"
+                  required
+                ></textarea>
+              </label>
+              <button class="pill">
+                Solicitar proposta <span class="arrow"></span>
+              </button>
+              <div role="status"></div>
+            </form>
+          </div>
+          <footer class="bar">
+            <span class="brand"><img src="marca-v4-ajustada.svg" alt="" />Nortear</span>
+            <span>Transporte Executivo</span>
+            <a href="#inicio">Voltar ao início <span class="arrow up" aria-hidden="true"></span></a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <a
+      class="whatsapp"
+      href="https://wa.me/5581999712755?text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20planos%20da%20Nortear%20para%20a%20minha%20empresa."
+      aria-label="Entrar em contato com a Nortear pelo WhatsApp"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </body>
+</html>

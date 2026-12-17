@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Conheça a Nortear — Transporte Executivo</title>
+    <meta name="theme-color" content="#06172e">
+    <meta name="description" content="Seu convidado. Nosso cuidado. Conheça a Nortear e acompanhe nossas viagens no Instagram.">
+    <link rel="canonical" href="https://arthof09-ai.github.io/nortear-site/links/">
+    <link rel="icon" type="image/png" sizes="32x32" href="../nortear-v4-32.png">
+    <link rel="icon" type="image/svg+xml" href="../favicon-v4-ajustada.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="../nortear-v4-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Nortear — Transporte Executivo">
+    <meta property="og:description" content="Seu convidado. Nosso cuidado.">
+    <meta property="og:image" content="https://arthof09-ai.github.io/nortear-site/nortear-compartilhar-v4.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Nortear — Transporte Executivo">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="../fonte.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(../fonte.woff2) format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      * { box-sizing: border-box }
+      :root {
+        color-scheme: dark;
+        --azul: #06172e;
+        --lima: #c5ed46;
+        --margem: max(6.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+      }
+      body {
+        margin: 0;
+        background: var(--azul);
+        color: white;
+        font: 500 1rem/1.45 Manrope, Arial, sans-serif;
+      }
+      main {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+        padding: max(1.5rem, env(safe-area-inset-top)) var(--margem)
+                 max(2rem, env(safe-area-inset-bottom));
+        background: linear-gradient(#06172e, #103560 43%, #06172e 63%);
+        overflow: clip;
+      }
+      h1, p { margin: 0 }
+      h1 {
+        position: relative;
+        z-index: 1;
+        font-weight: 800;
+        font-size: clamp(2.15rem, min(12vw, 6svh), 3.5rem);
+        letter-spacing: -.051em;
+        line-height: 1.1;
+      }
+      h1 img {
+        display: block;
+        width: 1.7em;
+        height: auto;
+        margin: 0 auto .21em;
+      }
+      h1 .nome { padding-right: .051em }
+      h1 .r { letter-spacing: .008em }
+      h1 .atividade {
+        display: block;
+        margin-top: .85em;
+        font-size: .222em;
+        letter-spacing: .19em;
+        font-weight: 650;
+        text-transform: uppercase;
+        padding-left: .19em;
+      }
+      .viagem {
+        width: 100vw;
+        height: min(87vw, 40svh);
+        position: relative;
+        margin: -2svh 0 0;
+        max-height: 33rem;
+      }
+      .viagem img {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: clamp(100vw, 80.4svh, 175vw);
+        height: auto;
+        transform: translateY(-50%);
+        mask-image: linear-gradient(transparent, #000 32%, #000 80%, transparent);
+      }
+      section {
+        width: min(100%, 23rem);
+        min-width: 0;
+        position: relative;
+      }
+      h2 {
+        font-size: clamp(1.9rem, min(9.7vw, 4.8svh), 3rem);
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: -.055em;
+        line-height: 1.09;
+      }
+      h2 span { display: block; color: var(--lima) }
+      p {
+        margin: clamp(.8rem, 2.1svh, 1.35rem) auto 0;
+        max-width: 21em;
+        color: #ccdaea;
+        font-size: clamp(.9rem, 3.95vw, 1.055rem);
+        text-wrap: balance;
+      }
+      nav {
+        display: grid;
+        gap: .9rem;
+        margin-top: clamp(1.4rem, 4.2svh, 2.7rem);
+      }
+      a {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 1rem;
+        padding: .95rem 1.35rem;
+        min-height: 4.6rem;
+        font-weight: 800;
+        text-align: left;
+        font-size: 1.18rem;
+        line-height: 1.22;
+        letter-spacing: -.035em;
+        color: var(--azul);
+        background: var(--lima);
+        border-radius: 1.1rem;
+        text-decoration: none;
+        transition: transform .16s, background .16s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      a:not([href^="https://"]) { display: none }
+      a small {
+        display: block;
+        margin-top: .13rem;
+        font-size: .86rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+      }
+      a svg { width: 1.8rem; fill: none; stroke: currentColor; stroke-width: 1.9 }
+      a svg:last-child { width: 1.35rem }
+      a:focus-visible { outline: 3px solid white; outline-offset: 5px }
+      @media (hover: hover) {
+        a:hover { background: #d5fa69; transform: translateY(-2px) }
+      }
+      a:active { transform: scale(.98); background: #b7df37 }
+      @media (max-height: 740px) {
+        main { padding-block: 1.25rem }
+        .viagem { height: 36svh }
+        nav { margin-top: 1.15rem }
+        a { min-height: 4rem; padding-block: .75rem }
+      }
+      @media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 11/20) {
+        .viagem img {
+          width: clamp(123vw, 89svh, 168vw);
+          transform: translateY(-54%);
+          mask-image: linear-gradient(transparent 11%, black 38%, black 83%, transparent 96%);
+        }
+      }
+      @media (orientation: landscape) and (min-width: 540px) {
+        main {
+          grid-template-columns: 46% 54%;
+          padding-inline: 0;
+          position: relative;
+          isolation: isolate;
+          background: var(--azul);
+          row-gap: clamp(1.6rem, 6svh, 4rem);
+        }
+        h1, section { grid-column: 1 }
+        section { width: min(84%, 23rem) }
+        .viagem {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          max-height: none;
+          margin: 0;
+          z-index: -1;
+          display: grid;
+          align-items: center;
+        }
+        .viagem img {
+          position: static;
+          width: 100%;
+          height: auto;
+          transform: none;
+          mask-image: linear-gradient(to right, transparent 18%, #0003 38%, black 55%),
+                      linear-gradient(transparent, black 25%, black 83%, transparent);
+          mask-composite: intersect;
+        }
+        h2 { font-size: clamp(1.7rem, 3.55vw, 3rem) }
+      }
+      @media (max-height: 560px) and (orientation: portrait), (max-height: 560px) and (max-width: 539px) {
+        main { row-gap: 0; padding-block: .75rem }
+        h1 { font-size: 1.85rem }
+        h1 img { width: 1.4em }
+        .viagem { height: 33svh; overflow: clip; mask-image: linear-gradient(transparent, black 20%, black 85%, transparent) }
+        .viagem img { width: clamp(100vw, 80svh, 145vw) }
+        p { font-size: .86rem; margin-top: .6rem }
+        nav { margin-top: 1rem }
+        a { min-height: 3.7rem; padding-block: .6rem }
+      }
+      @media (orientation: landscape) and (max-height: 560px) and (min-width: 540px) {
+        main { padding-block: .8rem; row-gap: 1rem }
+        h1 { font-size: 1.75rem }
+        h1 img { width: 1.35em }
+        h1 .r { letter-spacing: .008em }
+      h1 .atividade { font-size: .55rem }
+        p { font-size: .85rem; margin-top: .5rem }
+        nav { margin-top: .8rem }
+        a { gap: .6rem; padding-inline: .85rem }
+      }
+      @media (max-height: 365px) {
+        main { row-gap: .65rem; padding-block: .6rem }
+        section { width: 91% }
+        a { min-height: 3.6rem; padding-block: .55rem }
+        h2 { font-size: 1.45rem }
+      }
+      @media (max-height: 465px) and (max-width: 539px) {
+        .viagem { display: none }
+        main { row-gap: 1rem }
+        h1 span.atividade { font-size: .58rem }
+        h2 { font-size: 1.55rem }
+        nav { margin-top: .75rem }
+      }
+      @supports not (mask-image: linear-gradient(black, transparent)) {
+        .viagem img { -webkit-mask-image: linear-gradient(transparent, black 35%, black 80%, transparent) }
+      }
+      @media (prefers-reduced-motion: reduce) { a { transition: none } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>
+        <img src="../marca-v4-ajustada.svg" class="simbolo" width="84" height="84" alt="">
+        <span class="nome">No<span class="r">r</span>tear</span>
+        <span class="atividade">Transporte Executivo</span>
+      </h1>
+      <div class="viagem">
+        <img src="../viagem-azul.webp" width="1252" height="623" fetchpriority="high"
+             alt="GWM Ora 05 da Nortear à beira-mar ao entardecer">
+      </div>
+      <section aria-labelledby="slogan">
+        <h2 id="slogan">Seu convidado. <span>Nosso cuidado.</span></h2>
+        <p>Viagens particulares e corporativas em uma frota 100% elétrica.</p>
+        <nav aria-label="Canais da Nortear">
+          <a href="https://www.instagram.com/nortearexecutivo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5.8"/>
+              <circle cx="12" cy="12" r="4.6"/>
+              <circle cx="17.8" cy="6.2" r="1.25" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Instagram <small>@nortearexecutivo</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <!-- Para ativar, inclua no link abaixo o href HTTPS oficial de avaliação. -->
+          <a>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 3 6.6 7 .8-5.2 5 1.4 7-6.2-3.6-6.2 3.6 1.4-7-5.2-5 7-.8z" stroke-linejoin="round"/>
+            </svg>
+            Avalie no Google
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>
