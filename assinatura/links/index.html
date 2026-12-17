@@ -154,7 +154,7 @@
         a:hover { background: #d5fa69; transform: translateY(-2px) }
       }
       a:active { transform: scale(.98); background: #b7df37 }
-      @media (max-height: 700px) {
+      @media (max-height: 740px) {
         main { padding-block: 1.25rem }
         .viagem { height: 36svh }
         nav { margin-top: 1.15rem }
@@ -167,7 +167,7 @@
           mask-image: linear-gradient(transparent 11%, black 38%, black 83%, transparent 96%);
         }
       }
-      @media (min-aspect-ratio: 1/1) {
+      @media (orientation: landscape) and (min-width: 540px) {
         main {
           grid-template-columns: 46% 54%;
           padding-inline: 0;
@@ -200,7 +200,17 @@
         }
         h2 { font-size: clamp(1.7rem, 3.55vw, 3rem) }
       }
-      @media (orientation: landscape) and (max-height: 530px) {
+      @media (max-height: 560px) and (orientation: portrait), (max-height: 560px) and (max-width: 539px) {
+        main { row-gap: 0; padding-block: .75rem }
+        h1 { font-size: 1.85rem }
+        h1 img { width: 1.4em }
+        .viagem { height: 33svh; overflow: clip; mask-image: linear-gradient(transparent, black 20%, black 85%, transparent) }
+        .viagem img { width: clamp(100vw, 80svh, 145vw) }
+        p { font-size: .86rem; margin-top: .6rem }
+        nav { margin-top: 1rem }
+        a { min-height: 3.7rem; padding-block: .6rem }
+      }
+      @media (orientation: landscape) and (max-height: 560px) and (min-width: 540px) {
         main { padding-block: .8rem; row-gap: 1rem }
         h1 { font-size: 1.75rem }
         h1 img { width: 1.35em }
@@ -210,11 +220,18 @@
         nav { margin-top: .8rem }
         a { gap: .6rem; padding-inline: .85rem }
       }
-      @media (orientation: landscape) and (max-height: 350px) {
+      @media (max-height: 365px) {
         main { row-gap: .65rem; padding-block: .6rem }
         section { width: 91% }
         a { min-height: 3.6rem; padding-block: .55rem }
         h2 { font-size: 1.45rem }
+      }
+      @media (max-height: 465px) and (max-width: 539px) {
+        .viagem { display: none }
+        main { row-gap: 1rem }
+        h1 span.atividade { font-size: .58rem }
+        h2 { font-size: 1.55rem }
+        nav { margin-top: .75rem }
       }
       @supports not (mask-image: linear-gradient(black, transparent)) {
         .viagem img { -webkit-mask-image: linear-gradient(transparent, black 35%, black 80%, transparent) }
