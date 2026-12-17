@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 URL = urljoin(os.getenv("LOCAL", "https://arthof09-ai.github.io/nortear-site/"), "links/")
 INSTAGRAM = "https://www.instagram.com/nortearexecutivo"
 LOGO = "212c36e28c05ecc2ac503b95d1ba97e9778351ab46e32726bde4c7f945bbfd9c"
-TELAS = [(390,844), (320,568), (360,640), (375,667), (393,720), (412,915),
+TELAS = [(390,844), (320,480), (320,568), (360,640), (428,705), (375,667), (393,720), (412,915),
          (430,932), (768,1024), (844,390), (568,320), (1024,768), (1440,900)]
 out = Path("capturas")
 out.mkdir(exist_ok=True)
